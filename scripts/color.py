@@ -176,6 +176,8 @@ def read_tokens(text):
     """:root（與 @theme）算明色；.dark 或 data-theme=dark 疊在明色上算暗色。"""
     text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
     light, dark = {}, {}
+    # 列印用的顏色不是畫面上的顏色
+    text = re.sub(r"@media[^{]*\bprint\b[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}", "", text)
     # 把 @media (prefers-color-scheme: dark) 裡的 :root 改寫成 .dark，後面只要認一種
     media = re.compile(r"@media[^{]*prefers-color-scheme:\s*dark[^{]*\{((?:[^{}]*\{[^{}]*\})*)[^{}]*\}")
     text = media.sub(lambda m: re.sub(r":root", ".dark", m[1]), text)
@@ -222,7 +224,7 @@ def cmd_audit(args):
         if skipped:
             print(f"[{label}] 沒檢查（半透明或看不懂的寫法）：{'、'.join(skipped)}")
     if not checked:
-        print("沒有找到可以配對的 token（需要 shadcn 式的名稱，例如 --background、--foreground）。")
+        print("沒有找到可以配對的 token（需要 shadcn 式的名稱，例如 --background、--foreground）。名稱不同時，用 color.py check 逐組量。")
         return 2
     print(f"檢查 {checked} 組，{failed} 組不合格。" + ("" if dark else "沒有暗色設定。"))
     return 1 if failed else 0

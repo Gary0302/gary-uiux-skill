@@ -24,7 +24,7 @@
 
 @layer components {
   /* 全大寫小標與大標收字距只適用拉丁字；中文不要動字距 */
-  .label-caps:lang(en) { text-transform: uppercase; font-size: 0.6875rem; letter-spacing: 0.09em; }
+  .label-caps:lang(en) { text-transform: uppercase; font-size: 0.6875rem; letter-spacing: 0.09em; } /* ui-ok：只給真的分類 */
   .display { font-size: clamp(2rem, 1.2rem + 3vw, 3rem); line-height: 1.15; }
   .display:lang(en) { letter-spacing: -0.03em; }
 

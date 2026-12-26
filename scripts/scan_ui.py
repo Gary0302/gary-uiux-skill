@@ -9,6 +9,7 @@
 在該行加註解 ui-ok 可以略過。命中代表「去看一眼」，不代表一定有錯。
 """
 import argparse
+import colorsys
 import json
 import re
 import sys
@@ -32,9 +33,9 @@ RULES = [
      "手刻「點外面關閉」→ popover.tsx，或原生 popover 屬性 / <dialog>"),
     ("calendar", "wheel", r"new Date\([^)]*\+\s*1,\s*0\)", None, r"daypicker|react-day-picker",
      "手算每月天數畫月曆 → date-picker.tsx（@daypicker/react）"),
-    ("carousel", "wheel", r"translateX\(\s*-\$\{", None, r"embla|motion/react",
+    ("carousel", "wheel", r"translateX\(\s*-\$\{", None, r"embla|motion/react|radix-ui|@base-ui",
      "手刻輪播位移 → carousel.tsx（embla-carousel-react）"),
-    ("toast", "wheel", r"(createContext|const|function)\W+\w*Toast(Context|Provider)\b", None, r"sonner",
+    ("toast", "wheel", r"(createContext|const|function)\W+\w*Toast(Context|Provider)\b", None, r"sonner|radix-ui|@base-ui",
      "手刻通知系統 → toaster.tsx（sonner）"),
     ("cmdk", "wheel", r"key(\.toLowerCase\(\))?\s*===?\s*[\"']k[\"']", None, r"cmdk|command-menu",
      "手刻 ⌘K → command-menu.tsx（cmdk）"),
@@ -46,12 +47,14 @@ RULES = [
      "TanStack Table v8 API。v9 改為 useTable + tableFeatures"),
 
     ("gradient-text", "slop", r"bg-clip-text|background-clip:\s*text", None, None, "漸層文字：改用純色，靠大小與字重做層級"),
-    ("purple", "slop", r"(from|via|to)-(purple|violet|indigo|fuchsia)-\d", None, None, "紫/靛漸層是預設值，不是決定。顏色要有意義"),
+    ("purple", "slop", r"(from|via|to)-(purple|violet|indigo|fuchsia)-\d|gradient\([^;{}]*", None, None, "紫/靛漸層是預設值，不是決定。顏色要有意義"),
     ("glass", "slop", r"backdrop-blur|backdrop-filter", None, None, "毛玻璃：後面真的有要看的內容才用，且只疊一層"),
+    ("blob", "slop", r"(?<![\w-])blur-(2xl|3xl)\b|(?<!-)filter:\s*blur\(\s*(?:[2-9]\d|\d{3,})px", None, None, "模糊色塊：拿掉，背景用單色"),
+    ("endless", "slop", r"animation:(?![^;{}]*(?i:spin|load|progress|pulse|shimmer|skeleton|indeterminate|caret|blink))[^;{}]*\binfinite\b", None, None, "停不下來的裝飾動畫：只有等待中的狀態可以一直動"),
     ("hover-move", "slop", r"hover:(scale|-?translate)", None, None, "hover 位移/放大：產品介面改成換背景色或邊框"),
     ("transition-all", "slop", r"transition-all\b|transition:\s*all", None, None, "寫明屬性：transition-colors、transition-[opacity,transform]"),
-    ("big-radius", "slop", r"rounded-(2xl|3xl|\[(2|3)\dpx\])", None, None, "大圓角到處用：控制項 6–10px、容器 8–12px"),
-    ("eyebrow", "slop", r"uppercase[^\"'`]*tracking-(wide|wider|widest)|tracking-(wide|wider|widest)[^\"'`]*uppercase", None, None, "標題上方的全大寫小標：多半可以直接刪"),
+    ("big-radius", "slop", r"rounded-(2xl|3xl|\[(2|3)\dpx\])|border-radius:\s*(1[6-9]|[2-9]\d)px", None, None, "大圓角到處用：控制項 8px、容器 10px，最多 12px"),
+    ("eyebrow", "slop", r"uppercase[^\"'`]*tracking-(wide|wider|widest)|tracking-(wide|wider|widest)[^\"'`]*uppercase|text-transform:\s*uppercase", None, None, "標題上方的全大寫小標：多半可以直接刪"),
     ("copy-en", "slop", r"(?i)\b(seamless(ly)?|supercharge|revolutioni[sz]e|effortless(ly)?|empower(s|ing)?|unlock (the|your)|elevate your|build the future)\b", None, None, "空話文案：換成產品實際做的事"),
     ("copy-zh", "slop", r"賦能|一站式|無縫(整合|接軌|體驗)|釋放.{0,6}(潛能|潛力)|重新定義|全方位解決方案|引領未來", None, None, "空話文案：換成產品實際做的事"),
     ("filler", "slop", r"(?i)lorem ipsum|john doe|jane doe|acme (inc|corp)|sarah chen", None, None, "佔位內容：換成真實資料"),
@@ -70,7 +73,7 @@ RULES = [
     ("img-alt", "a11y", r"<img\b(?![^>]*\balt=)[^>]*>", None, None, "圖片缺 alt；純裝飾用 alt=\"\""),
     ("paste", "a11y", r"onPaste=\{[^}]*preventDefault", None, None, "擋貼上：密碼與驗證碼都不可以擋"),
     ("tiny", "a11y", r"text-\[(8|9|10)px\]|font-size:\s*(8|9|10)px", None, None, "字級小於 11px"),
-    ("vh", "a11y", r"\bh-screen\b|\bmin-h-screen\b|:\s*100vh", None, None, "手機網址列會蓋住內容：改用 dvh（h-dvh / 100dvh）"),
+    ("vh", "a11y", r"(?<![\w-])(min-)?h-screen\b|(?<![\w-])(min-)?height:\s*100vh", None, None, "手機上 100vh 比看得到的範圍高：改用 dvh（h-dvh / 100dvh）"),
     ("z", "a11y", r"z-\[?\d{4,}\]?|z-index:\s*\d{4,}", None, None, "超大 z-index：用固定階層"),
 ]
 KIND = {"wheel": "可換成現成元件", "slop": "罐頭設計", "color": "寫死的顏色", "a11y": "無障礙與手機"}
@@ -82,6 +85,23 @@ PACKAGE_CHECKS = [
     (("react-day-picker", "@daypicker/react"), "react-day-picker 與 @daypicker/react 是同一套，擇一"),
 ]
 TOASTS = ("sonner", "react-hot-toast", "react-toastify", "notistack")
+
+
+def is_purple_gradient(match: str) -> bool:
+    """gradient(...) 裡要真的有紫或靛；Tailwind 類別名稱本身就說明了。"""
+    if "gradient(" not in match:
+        return True
+    if re.search(r"\b(purple|violet|indigo|fuchsia)\b", match):
+        return True
+    for code in re.findall(r"#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-fA-F])", match):
+        code = code if len(code) == 6 else "".join(c * 2 for c in code)
+        hue, _, saturation = colorsys.rgb_to_hls(*(int(code[i:i + 2], 16) / 255 for i in (0, 2, 4)))
+        if 235 <= hue * 360 <= 300 and saturation > 0.35:
+            return True
+    return False
+
+
+CONFIRM = {"purple": is_purple_gradient}
 
 
 def iter_files(root: Path):
@@ -109,6 +129,8 @@ def scan_file(path: Path) -> list[dict]:
             continue
         regex = re.compile(pattern)
         for match in regex.finditer(text):
+            if code in CONFIRM and not CONFIRM[code](match[0]):
+                continue
             number = text.count("\n", 0, match.start()) + 1
             line = lines[number - 1] if number <= len(lines) else ""
             stripped = line.strip()

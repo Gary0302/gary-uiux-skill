@@ -3,7 +3,7 @@ name: gary-uiux-skill
 description: 做任何前端介面時使用：網頁、儀表板、後台、App 畫面、表單、表格、⌘K、驗證碼、輪播、拖曳、日期、上傳、通知、浮層、配色、色票、深色模式、微動畫、動效、UX 流程、中英排版。先用成熟開源元件與現成模板，不重造輪子；也用於挑選微動畫、規劃或檢查 UX、審查介面、去除 AI 罐頭感、把手刻元件換成套件。只要會產生或修改看得見的介面就用，即使使用者沒提到設計。不用於純後端、資料管線或簡報。Use for any visible interface work such as web pages, dashboards, apps, forms, tables, colour, dark mode, motion, UX review, replacing hand-built widgets with libraries. Not for back-end code, data pipelines or slides.
 ---
 
-# Reuse-First UI
+# gary-uiux-skill：先找現成的
 
 先用現成的，再談設計，最後才寫新程式碼。
 
@@ -55,7 +55,7 @@ description: 做任何前端介面時使用：網頁、儀表板、後台、App 
 
 ## 模板
 
-15 個可直接複製的 React 19 + Tailwind v4 元件，繁中介面，含鍵盤操作、錯誤與空狀態。全部對照套件實際版本做過型別檢查，並在瀏覽器裡操作過。
+15 個可直接複製的 React 19 + Tailwind v4 元件，繁中介面，含鍵盤操作、錯誤與空狀態。全部對照套件實際版本做過型別檢查，並在瀏覽器裡操作過。純 HTML 或其他框架的專案不要為了模板引入 React：照規則用原生元素（`<dialog>`、`popover`、`<details>`），行為以模板的程式碼為準。
 
 | 檔案 | 用途 | 依賴 |
 |---|---|---|
