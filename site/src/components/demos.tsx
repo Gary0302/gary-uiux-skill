@@ -347,6 +347,7 @@ export function ShellPage({ T, lang }: { T: any; lang: Lang }) {
   const [path, setPath] = React.useState('#orders')
   React.useEffect(() => {
     const sync = () => nav.some((g) => g.items.some((i) => i.href === location.hash)) && setPath(location.hash)
+    sync() // a link may have been used before this script arrived
     window.addEventListener('hashchange', sync)
     return () => window.removeEventListener('hashchange', sync)
   }, [])
