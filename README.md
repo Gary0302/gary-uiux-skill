@@ -7,7 +7,7 @@
 <a href="https://uiux.garyyang.in/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/assets/finder-en-dark.svg">
-    <img src=".github/assets/finder-en-light.svg" width="100%" alt="Searching the component index: “undo toast” finds the toaster template, “verification code” finds otp-form, “drag and drop upload” finds file-upload">
+    <img src=".github/assets/finder-en-light.svg" width="100%" alt="Searching the component index: “undo toast” finds the toaster template, “verification code” finds otp-form, “drag and drop” finds file-upload">
   </picture>
 </a>
 
@@ -49,7 +49,7 @@ Each link runs a real search on the site. Your agent runs the same one with `scr
 
 | I need | Search |
 |---|---|
-| Files dropped onto a page | [drag and drop upload](https://uiux.garyyang.in/?q=drag+and+drop+upload) |
+| Files dropped onto a page | [drag and drop](https://uiux.garyyang.in/?q=drag+and+drop) |
 | An SMS code field | [verification code](https://uiux.garyyang.in/?q=verification+code) |
 | Delete without a scary dialog | [undo toast](https://uiux.garyyang.in/?q=undo+toast) |
 | A number that rolls when it changes | [number counter, safe anywhere](https://uiux.garyyang.in/?q=number+counter&tier=S) |

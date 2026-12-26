@@ -40,7 +40,7 @@ export function Copy({ text, label, done, failed, icon, className = 'btn btn-qui
           </span>
         )}
       </button>
-      <span role="status" className={state === 'failed' ? 'text-sm text-destructive' : 'sr-only'}>{message}</span>
+      <span role="status" className={state === 'failed' ? 'col-span-full min-w-0 break-words text-sm text-destructive' : 'sr-only'}>{message}</span>
     </>
   )
 }

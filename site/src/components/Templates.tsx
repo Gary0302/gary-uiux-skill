@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react'
 import * as Tabs from '@radix-ui/react-tabs'
 import * as React from 'react'
 import { content, TEMPLATES, type Lang, type TemplateName } from '../lib/content'
@@ -55,9 +56,12 @@ export default function Templates({ lang }: { lang: Lang }) {
     <Tabs.Root value={name} onValueChange={choose} orientation="vertical" className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-6">
       <label className="grid gap-1.5 text-sm font-medium lg:hidden">
         {c.pick}
-        <select value={name} onChange={(event) => choose(event.target.value)} className="h-11 rounded-control border border-input bg-card px-3 text-base font-normal">
-          {TEMPLATES.map(([id, en, zh]) => <option key={id} value={id}>{lang === 'zh' ? zh : en}</option>)}
-        </select>
+        <span className="relative">
+          <select value={name} onChange={(event) => choose(event.target.value)} className="h-11 w-full appearance-none rounded-control border border-input bg-card pl-3 pr-10 text-base font-normal">
+            {TEMPLATES.map(([id, en, zh]) => <option key={id} value={id}>{lang === 'zh' ? zh : en}</option>)}
+          </select>
+          <ChevronDown aria-hidden className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+        </span>
       </label>
       <Tabs.List aria-label={c.pick} className="hidden content-start gap-0.5 lg:grid">
         {TEMPLATES.map(([id, en, zh]) => (

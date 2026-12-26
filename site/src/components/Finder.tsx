@@ -1,4 +1,4 @@
-import { Search } from 'lucide-react'
+import { ChevronDown, Search } from 'lucide-react'
 import * as React from 'react'
 import { content, GROUP_EN, LOCAL_EN, TEMPLATES, type Lang } from '../lib/content'
 import { find, type Part } from '../lib/find'
@@ -80,7 +80,7 @@ export default function Finder({ lang, initial }: { lang: Lang; initial: Part[] 
   const command = `find_component.py "${query.trim()}"${tier ? ` --tier ${tier}` : ''}${mit ? ' --license mit' : ''}`
 
   return (
-    <div className="min-w-0 rounded-surface border bg-card">
+    <div className="@container min-w-0 rounded-surface border bg-card">
       <div className="border-b p-4 sm:p-5">
         <label htmlFor="need" className="font-medium">{f.label}</label>
         <div className="relative mt-2">
@@ -96,9 +96,16 @@ export default function Finder({ lang, initial }: { lang: Lang; initial: Part[] 
             className="h-12 w-full rounded-control border border-input bg-card pl-10 pr-3 text-base"
           />
         </div>
-        <div className="mt-3 flex flex-wrap gap-2 text-sm">
+        {/* Equal widths, so the row lines up with both ends of the field */}
+        <div className={`mt-2 grid grid-cols-2 gap-2 text-sm ${lang === 'zh' ? '@xs:grid-cols-4' : '@lg:grid-cols-4'}`}>
           {f.tries.map((q) => (
-            <button key={q} type="button" onClick={() => change(() => setQuery(q))} className="min-h-9 rounded-control bg-secondary px-3 transition-colors hover:bg-accent pointer-coarse:min-h-11">
+            <button
+              key={q}
+              type="button"
+              aria-pressed={query.trim() === q}
+              onClick={() => change(() => setQuery(q))}
+              className="min-h-9 whitespace-nowrap rounded-control border px-1 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-pressed:border-primary aria-pressed:text-primary pointer-coarse:min-h-11"
+            >
               {q}
             </button>
           ))}
@@ -108,9 +115,12 @@ export default function Finder({ lang, initial }: { lang: Lang; initial: Part[] 
       <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-b px-4 py-2 text-sm sm:px-5">
         <label className="flex items-center gap-2">
           <span className="text-muted-foreground">{f.tier}</span>
-          <select value={tier} onChange={(event) => change(() => setTier(event.target.value))} className="h-9 rounded-control border border-input bg-card px-2 pointer-coarse:h-11">
-            {f.tiers.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-          </select>
+          <span className="relative">
+            <select value={tier} onChange={(event) => change(() => setTier(event.target.value))} className="h-9 appearance-none rounded-control border border-input bg-card pl-3 pr-9 pointer-coarse:h-11">
+              {f.tiers.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+            </select>
+            <ChevronDown aria-hidden className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          </span>
         </label>
         <label className="flex min-h-9 items-center gap-2 pointer-coarse:min-h-11">
           <input type="checkbox" checked={mit} onChange={(event) => change(() => setMit(event.target.checked))} className="size-4 accent-primary" />
@@ -119,7 +129,7 @@ export default function Finder({ lang, initial }: { lang: Lang; initial: Part[] 
       </div>
 
       {/* Room for every result, so the page below never moves while typing */}
-      <div className="min-h-[19.25rem]">
+      <div className="min-h-[18.25rem]">
         {failed && !parts && query !== f.start ? (
           <p role="alert" className="grid justify-items-start gap-3 p-5 text-sm">
             {t.templates.failed}
@@ -133,24 +143,22 @@ export default function Finder({ lang, initial }: { lang: Lang; initial: Part[] 
               const { name, text: about } = describe(part, lang)
               const demo = demoFor(part)
               return (
-                <li key={part.library + part.name} className="flex min-w-0 items-center gap-2 border-b py-2 pl-4 pr-2 last:border-0 sm:pl-5">
-                  <div className="min-w-0 flex-1">
-                    <p className="flex min-w-0 items-baseline gap-2 text-sm">
-                      <span className="truncate font-mono font-medium">{name}</span>
-                      {demo && <a href={`#${demo}`} className="link shrink-0">{f.open}</a>}
-                      <span className="ml-auto shrink-0 text-muted-foreground max-sm:hidden">
-                        {part.library === LOCAL ? f.template : part.library}, {part.license.replace(' License', '')}
-                      </span>
-                      {part.tier && (
-                        <span className="shrink-0 rounded border px-1.5 text-xs leading-5 max-sm:ml-auto">
-                          <span className="sr-only">{f.grade} </span>{part.tier}
-                        </span>
-                      )}
+                <li key={part.library + part.name} className="grid min-h-[4.5rem] grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 border-b py-3 pl-4 pr-2 last:border-0 sm:pl-5 sm:pr-3">
+                  <div className="min-w-0">
+                    <p className="flex min-w-0 items-baseline gap-2.5">
+                      <span className="truncate font-mono text-[0.9375rem] font-medium leading-6">{name}</span>
+                      {demo && <a href={`#${demo}`} className="link shrink-0 text-sm">{f.open}</a>}
                     </p>
                     <p className="truncate text-sm text-muted-foreground">{about}</p>
-                    <p className="truncate font-mono text-xs leading-5 text-muted-foreground">{source(part)}</p>
                   </div>
-                  <Copy icon text={source(part)} label={f.copy(name)} done={t.copied} failed={t.copyFailed} className={iconButton} />
+                  <p className="flex items-center gap-3 text-sm text-muted-foreground">
+                    <span className="max-sm:hidden">{part.library === LOCAL ? f.template : part.library}, {part.license.replace(' License', '')}</span>
+                    {/* The box keeps its place without a grade, so the column stays straight */}
+                    <span className={`grid size-6 place-items-center rounded border text-xs font-medium text-foreground ${part.tier ? '' : 'invisible'}`}>
+                      <span className="sr-only">{f.grade} </span>{part.tier}
+                    </span>
+                  </p>
+                  <Copy icon text={source(part)} label={f.copy(name)} done={t.copied} failed={f.copyByHand(source(part))} className={iconButton} />
                 </li>
               )
             })}

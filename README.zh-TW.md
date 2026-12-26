@@ -7,7 +7,7 @@
 <a href="https://uiux.garyyang.in/zh/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/assets/finder-zh-dark.svg">
-    <img src=".github/assets/finder-zh-light.svg" width="100%" alt="在零件索引裡搜尋：「復原 通知」找到 toaster 模板，「驗證碼」找到 otp-form，「拖放上傳」找到 file-upload">
+    <img src=".github/assets/finder-zh-light.svg" width="100%" alt="在零件索引裡搜尋：「復原通知」找到 toaster 模板，「驗證碼」找到 otp-form，「拖放上傳」找到 file-upload">
   </picture>
 </a>
 
@@ -51,8 +51,8 @@ npx skills add Gary0302/gary-uiux-skill
 |---|---|
 | 把檔案拖進頁面 | [拖放上傳](https://uiux.garyyang.in/zh/?q=拖放上傳) |
 | 簡訊驗證碼欄位 | [驗證碼](https://uiux.garyyang.in/zh/?q=驗證碼) |
-| 刪除不跳確認，可以復原 | [復原 通知](https://uiux.garyyang.in/zh/?q=復原+通知) |
-| 會滾動的數字 | [數字 滾動，任何介面都能用](https://uiux.garyyang.in/zh/?q=數字+滾動&tier=S) |
+| 刪除不跳確認，可以復原 | [復原通知](https://uiux.garyyang.in/zh/?q=復原通知) |
+| 會滾動的數字 | [數字滾動，任何介面都能用](https://uiux.garyyang.in/zh/?q=數字滾動&tier=S) |
 | 可以放進要賣的模板 | [按鈕，只看 MIT](https://uiux.garyyang.in/zh/?q=按鈕&license=mit) |
 
 其中 176 個是分級過的微動畫：**S** 任何介面都能用，**A** 給重要的那一步，**B** 給行銷頁，**C** 有人點名才用。
