@@ -4,7 +4,6 @@ export type Lang = 'en' | 'zh'
 export const REPO = 'https://github.com/Gary0302/gary-uiux-skill'
 export const SITE = 'https://uiux.garyyang.in'
 const blob = (path: string) => `${REPO}/blob/main/${path}`
-const tree = (path: string) => `${REPO}/tree/main/${path}`
 
 export const INSTALL = {
   plugin: '/plugin marketplace add Gary0302/gary-uiux-skill\n/plugin install gary-uiux-skill@gary-uiux',
@@ -31,17 +30,28 @@ export const TEMPLATES = [
 ] as const
 export type TemplateName = (typeof TEMPLATES)[number][0]
 
-type Row = { name: string; href: string; text: string }
 type Source = { name: string; href: string; use: string; license: string }
+
+const companies = [
+  ['Apple', 'Human Interface Guidelines', 'https://developer.apple.com/design/human-interface-guidelines'],
+  ['Google', 'Material 3', 'https://m3.material.io'],
+  ['Microsoft', 'Fluent 2', 'https://fluent2.microsoft.design'],
+  ['IBM', 'Carbon', 'https://carbondesignsystem.com'],
+  ['Atlassian', 'Atlassian Design System', 'https://atlassian.design'],
+  ['Ant Design', 'Ant Design', 'https://ant.design/docs/spec/introduce'],
+]
 
 const sources = (zh: boolean): Source[] => {
   const none = zh ? '沒有標示授權，只取觀念與數值' : 'No licence shown; ideas and values only'
   const cc = zh ? 'MIT + Commons Clause，只收索引' : 'MIT + Commons Clause; index only'
   return [
     { name: 'ui-ux-pro-max', href: 'https://github.com/nextlevelbuilder/ui-ux-pro-max-skill', use: zh ? '搜尋程式與設計資料，原樣放在 vendor/' : 'Search script and design data, kept as is in vendor/', license: 'MIT' },
+    { name: 'Impeccable', href: 'https://github.com/pbakaus/impeccable', use: zh ? '對齊、溢出、觸控、去 AI 味的規則與檢查' : 'Rules and checks for alignment, overflow, touch and slop', license: 'Apache-2.0' },
+    { name: 'Taste Skill', href: 'https://github.com/Leonxlnx/taste-skill', use: zh ? '行銷頁、照片、標題的規則' : 'Rules for marketing pages, photos and headings', license: 'MIT' },
+    { name: 'Emil Kowalski Skills', href: 'https://github.com/emilkowalski/skills', use: zh ? '動效、拖曳、抽屜的規則' : 'Rules for motion, dragging and drawers', license: 'MIT' },
     { name: 'no-slop-ui', href: 'https://github.com/LeoStehlik/no-slop-ui', use: zh ? '罐頭設計目錄、檢查表、色票' : 'Slop catalogue, checklist, palettes', license: 'MIT' },
     { name: 'design-anti-slop', href: 'https://github.com/prathameshagrawal/design-anti-slop', use: zh ? '罐頭設計的分層與代號、審查流程' : 'The three layers and rule codes, review workflow', license: zh ? 'MIT（寫在 README）' : 'MIT (stated in its README)' },
-    { name: 'Ant Design', href: 'https://ant.design/docs/spec/introduce', use: zh ? '表單、回饋、資料格式、陰影規則' : 'Form, feedback, data format and shadow rules', license: 'MIT' },
+    { name: 'Ant Design', href: 'https://ant.design/docs/spec/introduce', use: zh ? '設計規範，每一條附出處；陰影值' : 'Design guidelines, each point linked; shadow values', license: 'MIT' },
     { name: 'cmdk', href: 'https://github.com/dip/cmdk', use: zh ? '⌘K 模板與三種外觀範例' : '⌘K template and three example themes', license: 'MIT' },
     { name: 'TanStack Table', href: 'https://github.com/TanStack/table', use: zh ? '資料表模板與範例' : 'Data table template and examples', license: 'MIT' },
     { name: 'dnd-kit', href: 'https://github.com/clauderic/dnd-kit', use: zh ? '看板、排序模板與樹狀範例' : 'Board and sortable templates, tree example', license: 'MIT' },
@@ -52,31 +62,40 @@ const sources = (zh: boolean): Source[] => {
     { name: 'react-dropzone', href: 'https://github.com/react-dropzone/react-dropzone', use: zh ? '上傳模板的底層' : 'Behind the upload template', license: 'MIT' },
     { name: 'Floating UI', href: 'https://github.com/floating-ui/floating-ui', use: zh ? '浮層與提示模板的底層' : 'Behind the popover and tooltip', license: 'MIT' },
     { name: 'Sonner', href: 'https://github.com/emilkowalski/sonner', use: zh ? '通知模板的底層' : 'Behind the notifications', license: 'MIT' },
+    { name: 'shadcn/ui', href: 'https://ui.shadcn.com', use: zh ? '索引' : 'Index', license: 'MIT' },
+    { name: 'Magic UI', href: 'https://magicui.design', use: zh ? '索引' : 'Index', license: 'MIT' },
     { name: 'Motion Primitives', href: 'https://motion-primitives.com', use: zh ? '索引' : 'Index', license: 'MIT' },
     { name: 'Cult UI', href: 'https://www.cult-ui.com', use: zh ? '索引' : 'Index', license: 'MIT' },
     { name: 'Libraries.dev', href: 'https://libraries.dev', use: zh ? '索引' : 'Index', license: zh ? 'MIT，模型另計' : 'MIT; its models differ' },
     { name: 'React Bits', href: 'https://reactbits.dev', use: zh ? '索引' : 'Index', license: cc },
-    { name: 'Animate UI', href: 'https://animate-ui.com', use: zh ? '索引與部分動效原則' : 'Index and some motion rules', license: cc },
+    { name: 'Animate UI', href: 'https://animate-ui.com', use: zh ? '索引' : 'Index', license: cc },
     { name: 'Aceternity UI', href: 'https://ui.aceternity.com', use: zh ? '索引' : 'Index', license: zh ? '自訂授權，只收索引' : 'Custom licence; index only' },
     { name: 'Color for Designers', href: 'https://x.com/isaacdsign', use: zh ? '配色規則的主幹（@isaacdsign）' : 'Backbone of the colour rules (@isaacdsign)', license: none },
     { name: 'Web Design is 95% Typography', href: 'https://ia.net/topics/the-web-is-all-about-typography-period', use: zh ? '文字就是介面的立場（iA）' : 'The view that text is the interface (iA)', license: none },
     { name: 'cuvii.dev', href: 'https://cuvii.dev', use: zh ? '排版數值' : 'Typography values', license: none },
-    { name: 'Apple HIG', href: 'https://developer.apple.com/design/human-interface-guidelines/layout', use: zh ? '各平台版面' : 'Platform layout', license: none },
-    { name: 'Atlassian Design', href: 'https://atlassian.design/foundations/spacing', use: zh ? '間距尺度' : 'Spacing scale', license: none },
+    ...(
+      [
+        ['Apple', 'https://developer.apple.com/design/human-interface-guidelines', 'Human Interface Guidelines'],
+        ['Google', 'https://m3.material.io', 'Material 3, Android, People + AI Guidebook'],
+        ['Microsoft', 'https://fluent2.microsoft.design', 'Fluent 2, Windows, Power BI'],
+        ['IBM', 'https://www.carbondesignsystem.com', 'Carbon'],
+        ['Atlassian', 'https://atlassian.design', 'Atlassian Design System'],
+      ] as const
+    ).map(([name, href, what]) => ({ name, href, use: zh ? `${what}，每一條附出處` : `${what}; every point links to its page`, license: none })),
   ]
 }
 
 const en = {
   htmlLang: 'en',
   title: 'gary-uiux-skill: find it first, build it last',
-  description: `A Claude Code skill for interface work. Your agent searches ${facts.parts} ready-made parts before it writes one, and takes colour, motion and layout from written rules. Free and MIT licensed.`,
+  description: `A design guide your coding agent follows: ${facts.topics} topics, ${facts.rules} rules, and ${facts.parts} ready-made parts to search before it writes one. Free and MIT licensed.`,
   skip: 'Skip to content',
-  nav: { templates: 'Templates', colour: 'Colour', review: 'Review', sources: 'Sources', install: 'Install' },
+  nav: [['guide/', 'Design guide'], ['parts/', 'Parts'], ['#templates', 'Templates'], ['#colour', 'Colour'], ['#install', 'Install']],
   sections: 'Sections',
   theme: 'Switch between light and dark',
   otherLang: { label: '繁體中文', lang: 'zh-Hant', href: '/zh/' },
   h1: 'Find it first. Build it last.',
-  lede: `A Claude Code skill for interface work. Your agent searches ${facts.parts} ready-made parts before it writes one, and takes colour, motion and layout from written rules.`,
+  lede: `A Claude Code skill for interface work. Your agent follows a design guide of ${facts.topics} topics and searches ${facts.parts} ready-made parts before it writes one.`,
   copyInstall: 'Copy install command',
   copied: 'Copied',
   copyFailed: 'Copy failed. Select the text instead.',
@@ -97,6 +116,68 @@ const en = {
     grade: 'Grade',
     open: 'Try it',
     same: 'Your agent runs',
+  },
+  search: {
+    label: 'Search',
+    open: 'Search the guide and the parts',
+    placeholder: 'Search rules and parts',
+    guide: 'Design guide',
+    parts: 'Parts',
+    failed: 'Could not load the search. Check your connection.',
+  },
+  directory: {
+    title: 'Directory',
+    lede: `${facts.companies} topics include what Apple, Google, Microsoft, IBM, Atlassian and Ant Design do about it, with links to the source.`,
+    guideAll: `All ${facts.rules} rules`,
+    partsAll: `All ${facts.parts} parts`,
+  },
+  library: { guide: 'Design guide', parts: 'Parts', directory: 'Directory', all: 'Overview' },
+  guide: {
+    title: 'Design guide',
+    lede: `${facts.topics} topics, ${facts.rules} rules. Each rule says how strict it is.`,
+    levels: [
+      ['must', 'Must', 'Breaking it is a bug'],
+      ['default', 'Default', 'Do it, or say why not'],
+      ['depends', 'It depends', 'Find your situation, do that'],
+    ],
+    show: 'Show one level',
+    everything: 'Everything',
+    openAll: 'Open all',
+    closeAll: 'Close all',
+    read: (title: string) => `Read ${title}`,
+    good: 'Do',
+    bad: 'Don’t',
+    companies: 'How the big companies do it',
+    source: 'Source',
+    sourceOf: (who: string) => `Source: ${who}`,
+    ready: 'Ready-made',
+    readyTemplates: 'Templates',
+    readyKinds: 'Parts',
+    readyFiles: 'Details',
+    file: 'This page on GitHub',
+    more: 'Previous and next topic',
+  },
+  companies: {
+    lede: `Six design systems on the same ${facts.companies} topics, summarised, with a link to each page.`,
+    list: companies,
+    sourceOf: (who: string, topic: string) => `Source: ${who}, ${topic}`,
+  },
+  partsPage: {
+    title: 'Parts',
+    lede: `${facts.parts} ready-made parts in ${facts.kinds} kinds. The grade says how often to use one, not how good it is.`,
+    grades: [
+      ['S', 'Anywhere', 'Any screen, admin pages too'],
+      ['A', 'Key moments', 'One or two per flow'],
+      ['B', 'Some places', 'Marketing pages and celebrations'],
+      ['C', 'Rarely', 'Portfolios, or when asked for'],
+    ],
+    kind: 'Kind',
+    grade: 'Grade',
+    libraries: 'Where they come from',
+    local: 'Templates and examples in this skill',
+    how: `${facts.verified['實跑']} were run in a browser and ${facts.verified['讀碼']} graded from their source code. The other ${facts.verified['依說明']} are graded from their name and description only, so open the page before you use one.`,
+    count: (n: number) => (n === 1 ? '1 part' : `${n} parts`),
+    kindLede: (name: string, n: number, what: string) => `${n} ready-made parts for ${name.toLowerCase()}: ${what}. Graded, with licences and install commands.`,
   },
   templates: {
     title: 'The templates, running',
@@ -134,14 +215,14 @@ const en = {
     next: 'Next fix',
     restart: 'Start over',
     notes: [
-      { lead: 'You have seen this page before.', items: [['C1', 'The headline fits any company'], ['C6', 'Numbers without a source'], ['S2', 'Three equal feature cards'], ['V1', 'Purple gradient']] },
-      { lead: 'The words now say what the product does.', items: [['C1', 'A headline only an invoice tool could use'], ['C3', 'Real invoices replace “Fast, Secure, Scalable”'], ['C6', 'Unsourced numbers are gone']] },
-      { lead: 'One thing leads, the rest follows.', items: [['S1', 'One button that names its action'], ['S2', 'Three cards become one list'], ['S6', 'The overdue invoice comes first']] },
+      { lead: 'You have seen this page before.', items: [['W1', 'The headline fits any company'], ['W6', 'Numbers without a source'], ['L2', 'Three equal feature cards'], ['V1', 'Purple gradient']] },
+      { lead: 'The words now say what the product does.', items: [['W1', 'A headline only an invoice tool could use'], ['W3', 'Real invoices replace “Fast, Secure, Scalable”'], ['W6', 'Unsourced numbers are gone']] },
+      { lead: 'One thing leads, the rest follows.', items: [['L1', 'One button that names its action'], ['L2', 'Three cards become one list'], ['L6', 'The overdue invoice comes first']] },
       { lead: 'Colour goes only where it is needed.', items: [['V1', 'One brand colour, on the button'], ['V4', 'Corners sized by role'], ['V6', 'Borders instead of shadows']] },
     ],
   },
   rulings: {
-    title: 'Where sources disagree, it has already picked',
+    title: 'Where sources disagree',
     all: `All ${facts.rulings} rulings`,
     head: ['Question', 'What sources say', 'The skill uses'],
     rows: [
@@ -150,26 +231,16 @@ const en = {
       ['Submit button', 'Disable until complete, or keep active', 'Keep active, then point to the problem'],
       ['Deleting', 'Ask first, or do it and offer undo', 'Undo when possible. Ask only when it is final'],
       ['Dates', 'Full date, or relative', 'Relative, unless the day itself matters'],
-      ['Tab highlight', 'Banned, or recommended', 'Underline in tools, sliding pill in consumer apps'],
+      ['Tab highlight', 'Banned, or recommended', 'Underline for tabs; it may slide on a control with 2 to 5 options'],
+      ['When to show a loader', 'After 0.2, 1 or 3 seconds', 'After 0.3; skeletons from 1 second'],
+      ['Notifications', '3 to 10 seconds, or until dismissed', 'From 4 seconds, longer with more text. Errors stay'],
+      ['Main button', 'On the left, or on the right', 'Left on a page, right in a dialog'],
+      ['Touch targets', '24, 40, 44 or 48 px', '44; 24 is the floor on the web, 48 on Android'],
     ],
-  },
-  inside: {
-    title: 'What is in the folder',
-    rows: [
-      { name: 'SKILL.md', href: blob('SKILL.md'), text: 'The working order, the rulings and the minimum bar' },
-      { name: 'references/', href: tree('references'), text: `${facts.references} files the agent opens only when needed: UX, colour, type, layout, motion, components, slop, checklist` },
-      { name: 'data/components.csv', href: blob('data/components.csv'), text: `${facts.parts} parts, ${facts.micro} of them micro-animations graded S to C` },
-      { name: 'assets/templates/', href: tree('assets/templates'), text: `${facts.templates} React 19 and Tailwind v4 templates` },
-      { name: 'assets/upstream/', href: tree('assets/upstream'), text: 'Official examples from seven libraries, for variations' },
-      { name: 'scripts/find_component.py', href: blob('scripts/find_component.py'), text: 'Finds a ready-made part' },
-      { name: 'scripts/color.py', href: blob('scripts/color.py'), text: 'Builds a colour scale and checks contrast' },
-      { name: 'scripts/scan_ui.py', href: blob('scripts/scan_ui.py'), text: 'Finds hand-built widgets, slop and fixed colours in your code' },
-      { name: 'vendor/ui-ux-pro-max/', href: tree('vendor/ui-ux-pro-max'), text: 'Searchable styles, palettes, font pairs and chart advice' },
-    ] as Row[],
   },
   sources: {
     title: 'Sources and licences',
-    lede: 'Rules were rewritten and merged so that each one lives in a single place.',
+    lede: 'Rules were rewritten and merged so that each one lives in a single place. Nothing was copied from the companies’ sites.',
     more: 'What was left out, and why',
     moreHref: blob('references/sources.md'),
     head: ['Source', 'Used for', 'Licence'],
@@ -191,19 +262,19 @@ const en = {
   footer: { by: 'Made by', license: 'MIT licence', issues: 'Report a problem' },
 }
 
-type Content = Omit<typeof en, 'finder' | 'colour'> & { finder: typeof en.finder; colour: typeof en.colour }
+type Content = typeof en
 
 const zh: Content = {
   htmlLang: 'zh-Hant',
   title: 'gary-uiux-skill：先找現成的，最後才自己寫',
-  description: `做介面用的 Claude Code skill。agent 會先從 ${facts.parts} 個現成零件裡找，找不到才自己寫；配色、動效、版面照寫好的規則決定。免費，MIT 授權。`,
+  description: `給 coding agent 照著做的設計指南：${facts.topics} 個主題、${facts.rules} 條規範，加上 ${facts.parts} 個現成元件，找不到才自己寫。免費，MIT 授權。`,
   skip: '跳到主要內容',
-  nav: { templates: '模板', colour: '配色', review: '審查', sources: '來源', install: '安裝' },
+  nav: [['guide/', '設計指南'], ['parts/', '元件目錄'], ['#templates', '模板'], ['#colour', '配色'], ['#install', '安裝']],
   sections: '章節',
   theme: '切換深色與淺色',
   otherLang: { label: 'English', lang: 'en', href: '/' },
   h1: '先找現成的，最後才自己寫',
-  lede: `做介面用的 Claude Code skill。agent 會先從 ${facts.parts} 個現成零件裡找，找不到才自己寫；配色、動效、版面照寫好的規則決定。`,
+  lede: `做介面用的 Claude Code skill。agent 照 ${facts.topics} 個主題的設計指南做，先從 ${facts.parts} 個現成元件裡找，找不到才自己寫。`,
   copyInstall: '複製安裝指令',
   copied: '已複製',
   copyFailed: '複製失敗，請直接選取文字',
@@ -224,6 +295,68 @@ const zh: Content = {
     grade: '分級',
     open: '試用',
     same: 'agent 執行的指令',
+  },
+  search: {
+    label: '搜尋',
+    open: '搜尋規範與元件',
+    placeholder: '搜尋規範或元件',
+    guide: '設計指南',
+    parts: '元件',
+    failed: '搜尋載入失敗，請檢查網路',
+  },
+  directory: {
+    title: '目錄',
+    lede: `${facts.companies} 個主題附上 Apple、Google、Microsoft、IBM、Atlassian、Ant Design 的做法和出處。`,
+    guideAll: `全部 ${facts.rules} 條規範`,
+    partsAll: `全部 ${facts.parts} 個元件`,
+  },
+  library: { guide: '設計指南', parts: '元件目錄', directory: '目錄', all: '總覽' },
+  guide: {
+    title: '設計指南',
+    lede: `${facts.topics} 個主題，${facts.rules} 條規範，每條都標出有多嚴格。`,
+    levels: [
+      ['must', '必守', '沒做到就是 bug'],
+      ['default', '預設', '照做；要改，說得出理由'],
+      ['depends', '看情況', '找到你的情況，照那一列做'],
+    ],
+    show: '只看一級',
+    everything: '全部',
+    openAll: '全部展開',
+    closeAll: '全部收合',
+    read: (title) => `看「${title}」全文`,
+    good: '這樣',
+    bad: '不要這樣',
+    companies: '大公司怎麼做',
+    source: '出處',
+    sourceOf: (who) => `${who} 的出處`,
+    ready: '現成的',
+    readyTemplates: '模板',
+    readyKinds: '元件',
+    readyFiles: '細節',
+    file: '這一頁在 GitHub 上的檔案',
+    more: '上一個與下一個主題',
+  },
+  companies: {
+    lede: `六套設計系統，同樣 ${facts.companies} 個主題。內容是摘要，每一條附原文連結。`,
+    list: companies,
+    sourceOf: (who, topic) => `${who}「${topic}」的出處`,
+  },
+  partsPage: {
+    title: '元件目錄',
+    lede: `${facts.parts} 個現成元件，分成 ${facts.kinds} 類。等級說的是多常可以用，不是做得好不好。`,
+    grades: [
+      ['S', '放心用', '任何介面，包括後台'],
+      ['A', '重點用', '一個流程一兩個'],
+      ['B', '看場合', '行銷頁、慶祝的時候'],
+      ['C', '慎用', '作品集，或有人點名要'],
+    ],
+    kind: '種類',
+    grade: '等級',
+    libraries: '來自哪裡',
+    local: '這個 skill 的模板與範例',
+    how: `${facts.verified['實跑']} 個在瀏覽器裡實際跑過，${facts.verified['讀碼']} 個讀過原始碼再分級。其餘 ${facts.verified['依說明']} 個只看名稱和說明，用之前先打開頁面看過。`,
+    count: (n) => `${n} 個`,
+    kindLede: (name, n, what) => `${name}：${n} 個現成元件（${what}），附等級、授權與安裝指令。`,
   },
   templates: {
     title: '模板直接在這裡跑',
@@ -261,14 +394,14 @@ const zh: Content = {
     next: '修下一層',
     restart: '從頭開始',
     notes: [
-      { lead: '這一頁，你一定看過。', items: [['C1', '標題換成任何公司都成立'], ['C6', '數字沒有來源'], ['S2', '三張一樣大的功能卡'], ['V1', '紫色漸層']] },
-      { lead: '每句話都在說這個產品做什麼。', items: [['C1', '只有發票工具說得出的標題'], ['C3', '「快速、安全、可擴充」換成真的發票'], ['C6', '沒有來源的數字刪掉']] },
-      { lead: '一個重點，其他退後。', items: [['S1', '一顆按鈕，寫出要做的事'], ['S2', '三張卡片變成一份清單'], ['S6', '逾期的排最前面']] },
+      { lead: '這一頁，你一定看過。', items: [['W1', '標題換成任何公司都成立'], ['W6', '數字沒有來源'], ['L2', '三張一樣大的功能卡'], ['V1', '紫色漸層']] },
+      { lead: '每句話都在說這個產品做什麼。', items: [['W1', '只有發票工具說得出的標題'], ['W3', '「快速、安全、可擴充」換成真的發票'], ['W6', '沒有來源的數字刪掉']] },
+      { lead: '一個重點，其他退後。', items: [['L1', '一顆按鈕，寫出要做的事'], ['L2', '三張卡片變成一份清單'], ['L6', '逾期的排最前面']] },
       { lead: '顏色只給需要注意的地方。', items: [['V1', '一個品牌色，用在按鈕'], ['V4', '圓角依角色決定大小'], ['V6', '用邊框，不用陰影']] },
     ],
   },
   rulings: {
-    title: '來源互相矛盾的地方，已經選好了',
+    title: '說法不同時，採用哪個',
     all: `全部 ${facts.rulings} 條`,
     head: ['題目', '各家說法', '採用'],
     rows: [
@@ -277,26 +410,16 @@ const zh: Content = {
       ['送出按鈕', '未填完就停用，或保持可按', '保持可按，按下再指出問題'],
       ['刪除', '先跳確認，或直接做並可復原', '能復原就不問，不能復原才確認'],
       ['日期', '完整日期，或相對時間', '相對時間；日子本身是重點才寫日期'],
-      ['頁籤滑動底色', '禁止，或推薦', '工具用底線，消費型產品可用'],
-    ],
-  },
-  inside: {
-    title: '資料夾裡有什麼',
-    rows: [
-      { name: 'SKILL.md', href: blob('SKILL.md'), text: '工作順序、裁決與底線' },
-      { name: 'references/', href: tree('references'), text: `${facts.references} 份參考檔，需要時才讀：UX、顏色、排版、版面、動效、元件、罐頭設計、檢查表` },
-      { name: 'data/components.csv', href: blob('data/components.csv'), text: `${facts.parts} 個零件，其中 ${facts.micro} 個微動畫分成 S 到 C 級` },
-      { name: 'assets/templates/', href: tree('assets/templates'), text: `${facts.templates} 個 React 19 + Tailwind v4 模板` },
-      { name: 'assets/upstream/', href: tree('assets/upstream'), text: '七個套件的官方範例，需要變化時用' },
-      { name: 'scripts/find_component.py', href: blob('scripts/find_component.py'), text: '找現成零件' },
-      { name: 'scripts/color.py', href: blob('scripts/color.py'), text: '展開色階、檢查對比' },
-      { name: 'scripts/scan_ui.py', href: blob('scripts/scan_ui.py'), text: '掃出手刻元件、罐頭設計、寫死的顏色' },
-      { name: 'vendor/ui-ux-pro-max/', href: tree('vendor/ui-ux-pro-max'), text: '可查詢的風格、配色、字體配對、圖表建議' },
+      ['頁籤滑動底色', '禁止，或推薦', '頁籤用底線；2–5 個選項的分段控制可以滑'],
+      ['何時顯示載入', '0.2、1 或 3 秒後', '0.3 秒後；1 秒以上用骨架'],
+      ['通知停多久', '3–10 秒，或等人關掉', '4 秒起，字多就久一點；錯誤不自動消失'],
+      ['主要按鈕放哪', '左邊，或右邊', '單頁靠左，對話框靠右'],
+      ['觸控目標', '24、40、44 或 48 px', '44；網頁底線 24，Android 48'],
     ],
   },
   sources: {
     title: '來源與授權',
-    lede: '規則都重新寫過、合併過，每一條只放在一個地方。',
+    lede: '規則都重新寫過、合併過，每一條只放在一個地方。大公司的內容只摘要，沒有照抄。',
     more: '沒有採用哪些、為什麼',
     moreHref: blob('references/sources.md'),
     head: ['來源', '用在哪裡', '授權'],

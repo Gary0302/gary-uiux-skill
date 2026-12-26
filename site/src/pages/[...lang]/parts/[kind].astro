@@ -1,0 +1,10 @@
+---
+import KindPage from '../../../components/library/KindPage.astro'
+import { kinds } from '../../../lib/library'
+export const getStaticPaths = () =>
+  kinds.flatMap(({ id }) => [
+    { params: { lang: undefined, kind: id }, props: { lang: 'en' } },
+    { params: { lang: 'zh', kind: id }, props: { lang: 'zh' } },
+  ])
+---
+<KindPage lang={Astro.props.lang} id={Astro.params.kind!} />

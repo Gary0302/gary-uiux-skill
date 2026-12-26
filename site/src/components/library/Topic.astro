@@ -1,0 +1,102 @@
+---
+import { content, REPO, type Lang } from '../../lib/content'
+import { base, groups, inKind, inline, kinds, kindUrl, topicIds, topics, topicUrl } from '../../lib/library'
+import Figure from './Figure.astro'
+import Shell from './Shell.astro'
+
+const { lang, id } = Astro.props as { lang: Lang; id: string }
+const t = content[lang]
+const g = t.guide
+const topic = topics[id][lang]
+const { templates, kinds: kindIds, files } = topics[id].ready
+const at = topicIds.indexOf(id)
+const [previous, next] = [topicIds[at - 1], topicIds[at + 1]]
+const levels = g.levels.filter(([level]) => level !== 'depends').map(([level, name, what]) => ({ level, name, what, rules: topic[level as 'must' | 'default'] }))
+const [, dependsName, dependsWhat] = g.levels.find(([level]) => level === 'depends')!
+---
+
+<Shell lang={lang} section="guide" path={`guide/${id}/`} title={topic.title} description={topic.lede}>
+  <article class="max-w-[46rem]">
+    <p class="text-sm text-muted-foreground">{groups.find((x) => x.topics.includes(id))![lang]}</p>
+    <h1 class="mt-1 text-3xl font-semibold leading-tight">{topic.title}</h1>
+    <p class="mt-3 text-lg leading-relaxed" set:html={inline(topic.lede)} />
+
+    <Figure topic={id} lang={lang} />
+
+    {levels.map(({ level, name, what, rules }) => rules.length > 0 && (
+      <section class="mt-10" aria-labelledby={level}>
+        <h2 id={level} class="flex items-center gap-2.5 text-lg! font-semibold"><span class={`level level-${level}`} />{name}<span class="text-sm font-normal text-muted-foreground">{what}</span></h2>
+        <ul class="mt-3 border-t">
+          {rules.map((rule, i) => (
+            <li id={`${level}-${i + 1}`} class="target border-b py-3">
+              <p class="font-medium" set:html={inline(rule.title)} />
+              {rule.text && <p class="mt-0.5 text-sm text-muted-foreground" set:html={inline(rule.text)} />}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    {topic.depends.length > 0 && (
+      <section class="mt-10" aria-labelledby="depends">
+        <h2 id="depends" class="flex items-center gap-2.5 text-lg! font-semibold"><span class="level level-depends" />{dependsName}<span class="text-sm font-normal text-muted-foreground">{dependsWhat}</span></h2>
+        <dl class="mt-3 border-t">
+          {topic.depends.map((row, i) => (
+            <div id={`depends-${i + 1}`} class="target grid gap-x-6 gap-y-0.5 border-b py-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+              <dt class="font-medium" set:html={inline(row.when)} />
+              <dd class="text-sm leading-6 text-muted-foreground" set:html={inline(row.then)} />
+            </div>
+          ))}
+        </dl>
+      </section>
+    )}
+
+    {topic.companies.length > 0 && (
+      <section class="mt-10" aria-labelledby="companies">
+        <h2 id="companies" class="text-lg! font-semibold">{g.companies}</h2>
+        <dl class="mt-3 border-t">
+          {topic.companies.map((row) => (
+            <div class="grid gap-x-6 gap-y-0.5 border-b py-3 sm:grid-cols-[7rem_minmax(0,1fr)_auto] sm:items-baseline">
+              <dt class="font-medium">{row.who}</dt>
+              <dd class="text-sm leading-6" set:html={inline(row.says)} />
+              <dd class="text-sm"><a class="link" href={row.url} aria-label={g.sourceOf(row.who)}>{g.source}</a></dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    )}
+
+    {(templates.length > 0 || kindIds.length > 0 || files.length > 0) && (
+      <section class="mt-10" aria-labelledby="ready">
+        <h2 id="ready" class="text-lg! font-semibold">{g.ready}</h2>
+        <dl class="mt-3 border-t">
+          {templates.length > 0 && (
+            <div class="grid gap-x-6 border-b py-2 sm:grid-cols-[7rem_minmax(0,1fr)] sm:items-baseline">
+              <dt class="text-sm text-muted-foreground">{g.readyTemplates}</dt>
+              <dd class="flex flex-wrap gap-x-5">{templates.map((name) => <a class="link inline-flex min-h-8 items-center font-mono text-sm pointer-coarse:min-h-11" href={`${base(lang)}#${name}`}>{name}</a>)}</dd>
+            </div>
+          )}
+          {kindIds.length > 0 && (
+            <div class="grid gap-x-6 border-b py-2 sm:grid-cols-[7rem_minmax(0,1fr)] sm:items-baseline">
+              <dt class="text-sm text-muted-foreground">{g.readyKinds}</dt>
+              <dd class="flex flex-wrap gap-x-5">{kindIds.map((k) => <a class="link inline-flex min-h-8 items-center gap-1.5 text-sm pointer-coarse:min-h-11" href={kindUrl(lang, k)}>{kinds.find((x) => x.id === k)![lang]} <span class="tabular-nums">{inKind(k).length}</span></a>)}</dd>
+            </div>
+          )}
+          {files.length > 0 && (
+            <div class="grid gap-x-6 border-b py-2 sm:grid-cols-[7rem_minmax(0,1fr)] sm:items-baseline">
+              <dt class="text-sm text-muted-foreground">{g.readyFiles}</dt>
+              <dd class="flex flex-wrap gap-x-5">{files.map((f) => <a class="link inline-flex min-h-8 items-center font-mono text-sm pointer-coarse:min-h-11" href={`${REPO}/blob/main/references/${f}`}>{f}</a>)}</dd>
+            </div>
+          )}
+        </dl>
+      </section>
+    )}
+
+    <p class="mt-10 text-sm text-muted-foreground"><a class="link" href={`${REPO}/blob/main/references/guide/${id}.md`}>{g.file}</a></p>
+  </article>
+
+  <nav aria-label={g.more} class="mt-8 flex max-w-[46rem] justify-between gap-4 border-t pt-4">
+    {previous ? <a data-astro-prefetch rel="prev" href={topicUrl(lang, previous)} class="link inline-flex min-h-11 items-center gap-1.5"><span aria-hidden="true">←</span>{topics[previous][lang].title}</a> : <span />}
+    {next && <a data-astro-prefetch rel="next" href={topicUrl(lang, next)} class="link inline-flex min-h-11 items-center gap-1.5">{topics[next][lang].title}<span aria-hidden="true">→</span></a>}
+  </nav>
+</Shell>

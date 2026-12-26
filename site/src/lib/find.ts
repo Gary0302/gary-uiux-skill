@@ -1,7 +1,7 @@
 /** Same scoring as scripts/find_component.py. scripts/parity.mjs compares the two. */
 export type Part = {
   library: string; name: string; category: string; description: string; install: string; dependencies: string
-  license: string; url: string; tier: string; group: string; purpose_zh: string; reduced_motion: string
+  license: string; url: string; kind: string; tier: string; group: string; purpose_zh: string; reduced_motion: string
   verified: string; note: string
 }
 export type Filters = { tier?: string; mit?: boolean; limit?: number }

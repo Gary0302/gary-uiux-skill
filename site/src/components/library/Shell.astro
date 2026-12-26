@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro'
+import { content, type Lang } from '../../lib/content'
+import { base, groups, inKind, kinds, kindUrl, topics, topicUrl } from '../../lib/library'
+import Footer from '../Footer.astro'
+import Header from '../Header.astro'
+
+/** `path` is the page's address without the language, e.g. "guide/forms/" */
+type Props = { lang: Lang; section: 'guide' | 'parts'; path: string; title: string; description: string }
+const { lang, section, path, title, description } = Astro.props
+const t = content[lang]
+const other = base(lang === 'zh' ? 'en' : 'zh') + path
+const here = base(lang) + path
+const item = 'flex min-h-9 items-center justify-between gap-3 rounded-control px-3 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-[current=page]:bg-accent aria-[current=page]:font-medium aria-[current=page]:text-foreground pointer-coarse:min-h-11'
+const head = 'flex min-h-9 items-center rounded-control px-3 text-sm font-medium transition-colors hover:bg-accent aria-[current=page]:bg-accent pointer-coarse:min-h-11'
+const trees = [
+  { id: 'guide', label: t.library.guide, groups: groups.map((g) => ({ label: g[lang], links: g.topics.map((id) => ({ href: topicUrl(lang, id), label: topics[id][lang].title, count: 0 })) })) },
+  { id: 'parts', label: t.library.parts, groups: [{ label: '', links: kinds.map((k) => ({ href: kindUrl(lang, k.id), label: k[lang], count: inKind(k.id).length })) }] },
+]
+---
+
+<Base lang={t.htmlLang} title={`${title} | gary-uiux-skill`} description={description} path={base(lang) + path}>
+  <Header lang={lang} current={section} other={other} />
+  <div class="mx-auto grid w-full max-w-6xl px-4 sm:px-6 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10">
+    <!-- The directory: a fixed column on wide screens, a panel behind one button on narrow ones -->
+    <button type="button" popovertarget="directory" class="btn btn-quiet mt-4 justify-self-start lg:hidden">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M8 12h12M8 18h12"/></svg>
+      {t.library.directory}
+    </button>
+    <nav
+      id="directory"
+      popover
+      aria-label={t.library.directory}
+      class="m-0 max-lg:inset-x-4 max-lg:top-[4.5rem] max-lg:max-h-[calc(100dvh-6rem)] max-lg:w-auto max-lg:rounded-surface max-lg:border max-lg:bg-popover max-lg:p-2 max-lg:shadow-floating overflow-y-auto overscroll-contain text-foreground lg:sticky lg:top-16 lg:block lg:h-[calc(100dvh-4rem)] lg:w-auto lg:border-0 lg:border-r lg:bg-transparent lg:py-6 lg:pr-4"
+    >
+      {trees.map((tree) => (
+        <details open={tree.id === section} class="group/tree mb-3">
+          <summary class="flex min-h-10 cursor-pointer list-none items-center justify-between rounded-control px-3 font-medium hover:bg-accent [&::-webkit-details-marker]:hidden">
+            {tree.label}
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4 text-muted-foreground transition-transform group-open/tree:rotate-90" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+          </summary>
+          <a href={`${base(lang)}${tree.id}/`} aria-current={here === `${base(lang)}${tree.id}/` ? 'page' : undefined} class={head}>{t.library.all}</a>
+          {tree.id === 'guide' && <a data-astro-prefetch href={`${base(lang)}guide/companies/`} aria-current={here === `${base(lang)}guide/companies/` ? 'page' : undefined} class={head}>{t.guide.companies}</a>}
+          {tree.groups.map((g) => (
+            <div>
+              {g.label && <p class="mb-1 mt-4 px-3 text-xs text-muted-foreground">{g.label}</p>}
+              <ul>
+                {g.links.map((l) => (
+                  <li><a data-astro-prefetch href={l.href} aria-current={l.href === here ? 'page' : undefined} class={item}>{l.label}{l.count > 0 && <span class="text-xs tabular-nums">{l.count}</span>}</a></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </details>
+      ))}
+    </nav>
+    <script is:inline>
+      // Before the first paint: the directory stays where you left it, with the page you are on in view
+      {
+        const nav = document.getElementById('directory')
+        const on = nav.querySelector('li [aria-current]')
+        try {
+          nav.scrollTop = Number(sessionStorage.getItem('directory')) || 0
+          addEventListener('pagehide', () => sessionStorage.setItem('directory', String(nav.scrollTop)))
+        } catch {}
+        if (on) {
+          const [a, b] = [nav.getBoundingClientRect(), on.getBoundingClientRect()]
+          if (b.top < a.top || b.bottom > a.bottom) nav.scrollTop += b.top - a.top - a.height / 2
+        }
+      }
+    </script>
+    <main id="main" tabindex="-1" class="min-w-0 pb-16 pt-6 outline-none lg:pt-10">
+      <slot />
+    </main>
+  </div>
+  <Footer lang={lang} />
+</Base>

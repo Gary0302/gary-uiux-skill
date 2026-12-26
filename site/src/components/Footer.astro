@@ -1,0 +1,14 @@
+---
+import { content, REPO, type Lang } from '../lib/content'
+const { lang } = Astro.props as { lang: Lang }
+const t = content[lang]
+---
+
+<footer class="border-t">
+  <div class="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-6 gap-y-1 px-4 py-6 text-sm text-muted-foreground sm:px-6">
+    <p class="mr-auto">{t.footer.by} <a class="link" href="https://garyyang.in/">Gary Yang</a></p>
+    <a class="link inline-flex min-h-11 items-center" href={REPO}>GitHub</a>
+    <a class="link inline-flex min-h-11 items-center" href={`${REPO}/issues`}>{t.footer.issues}</a>
+    <a class="link inline-flex min-h-11 items-center" href={`${REPO}/blob/main/LICENSE`}>{t.footer.license}</a>
+  </div>
+</footer>

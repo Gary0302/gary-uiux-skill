@@ -8,6 +8,7 @@
 3. 各套件要點（cmdk、input-otp、NumberFlow、Embla、dnd-kit、DayPicker、dropzone、TanStack Table、Floating UI、Sonner）
 4. 不在清單上的常見需求
 5. 什麼時候可以自己寫
+6. 設計與檢查用的工具
 
 ## 1. 選擇順序
 
@@ -137,13 +138,14 @@
 | 需求 | 用什麼 |
 |---|---|
 | 對話框、抽屜、下拉、combobox、頁籤、手風琴 | 專案既有的 Radix / Base UI / React Aria；都沒有就 `<dialog>`、`<details>`，或裝 `@base-ui/react` |
-| 手機底部抽屜 | `vaul`（shadcn 的 `drawer`） |
+| 手機底部抽屜 | 新專案用 `@base-ui/react` 的 Drawer（滑動關閉、停靠點、焦點都內建）；已經用 `vaul`（shadcn 的 `drawer`）就沿用 |
 | 長清單 | `@tanstack/react-virtual` |
 | 表單狀態與驗證 | 專案既有的；沒有就 React Hook Form 或 TanStack Form，搭 Zod |
 | 圖表 | 專案既有的；選圖型先查 `vendor/ui-ux-pro-max` 的 `--domain chart` |
 | 圖示 | `lucide-react`，整個產品一套 |
 
 ## 5. 什麼時候可以自己寫
+6. 設計與檢查用的工具
 
 全部成立才自己寫：
 - 找過上面 1–6 層都沒有，或現成的要改掉一半以上。
@@ -151,3 +153,18 @@
 - 純呈現，或邏輯在 100 行內。
 
 自己寫的時候在檔案開頭用一行註明找過什麼、為什麼不合用。
+
+## 6. 設計與檢查用的工具
+
+不是元件，是做的過程會用到的。專案已經有就沿用，沒有就不必為了一個畫面裝齊。
+
+| 工具 | 什麼時候用 | 授權 |
+|---|---|---|
+| [Tailwind CSS](https://tailwindcss.com) | 樣式與語意變數，模板用的是 v4 | MIT |
+| [Radix UI](https://www.radix-ui.com)、[Base UI](https://base-ui.com) | 沒有樣式的底層元件，處理焦點與鍵盤 | MIT |
+| [Motion](https://motion.dev) | 要能中途打斷、共用元素的動效 | MIT |
+| [Recharts](https://recharts.org) | React 的一般圖表；shadcn 的 `chart` 用的就是它 | MIT |
+| [Lucide](https://lucide.dev) | 圖示 | ISC |
+| [Storybook](https://storybook.js.org) | 一個元件的所有狀態排在一起看，元件庫才值得 | MIT |
+| [Playwright](https://playwright.dev) | 真的開瀏覽器走流程、截不同寬度的圖 | Apache-2.0 |
+| [Penpot](https://penpot.app) | 需要設計稿，又想用開源的 | MPL-2.0 |

@@ -1,0 +1,23 @@
+---
+import { content, type Lang } from '../../lib/content'
+import { figure } from '../../lib/figures'
+
+const { topic, lang } = Astro.props as { topic: string; lang: Lang }
+const g = content[lang].guide
+const pair = figure(topic, lang)
+const sides = pair ? [{ ...pair.good, name: g.good, mark: 'M5 12.5l4.5 4.5L19 7' }, { ...pair.bad, name: g.bad, mark: 'M6 6l12 12M18 6L6 18' }] : []
+---
+
+{pair && (
+  <div class="mt-8 grid gap-5 sm:grid-cols-2">
+    {sides.map((side) => (
+      <figure>
+        <svg viewBox="0 0 320 180" role="img" aria-label={`${side.name}${lang === 'zh' ? '：' : ': '}${side.note}`} class="block w-full rounded-surface border bg-background [font-family:var(--font-ui)]" set:html={side.art} />
+        <figcaption class="mt-2 grid grid-cols-[1rem_minmax(0,1fr)] gap-x-2 text-sm">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="mt-0.5 size-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d={side.mark} /></svg>
+          <span><span class="font-medium">{side.name}</span><span class="block text-muted-foreground">{side.note}</span></span>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+)}

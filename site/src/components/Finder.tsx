@@ -1,28 +1,11 @@
 import { ChevronDown, Search } from 'lucide-react'
 import * as React from 'react'
-import { content, GROUP_EN, LOCAL_EN, TEMPLATES, type Lang } from '../lib/content'
+import { content, type Lang } from '../lib/content'
 import { find, type Part } from '../lib/find'
+import { demoFor, describe, LOCAL, source } from '../lib/part'
 import { Copy, iconButton } from './Copy'
 
 const LIMIT = 4
-const LOCAL = '本機模板'
-const hasCjk = (text: string) => /[\u4e00-\u9fff]/.test(text)
-
-/** What to copy: a path inside the skill, an install command, or the page that has the command. */
-function source(part: Part) {
-  const path = /assets\/[^\s（]+/.exec(part.install)?.[0]
-  if (part.library === LOCAL && path) return path
-  const command = part.install.split('  #')[0].trim()
-  return hasCjk(command) ? part.url : command
-}
-function describe(part: Part, lang: Lang) {
-  if (lang === 'zh') return { name: part.name, text: part.purpose_zh || part.description }
-  const [name, text] = LOCAL_EN[part.name] ?? [part.name, part.description]
-  return { name, text: hasCjk(text) ? (GROUP_EN[part.group] ?? '') : text }
-}
-const demoFor = (part: Part) =>
-  part.library !== LOCAL ? undefined : TEMPLATES.find(([name]) => name === part.name)?.[0]
-
 export default function Finder({ lang, initial }: { lang: Lang; initial: Part[] }) {
   const t = content[lang]
   const f = t.finder
@@ -153,8 +136,7 @@ export default function Finder({ lang, initial }: { lang: Lang; initial: Part[] 
                   </div>
                   <p className="flex items-center gap-3 text-sm text-muted-foreground">
                     <span className="max-sm:hidden">{part.library === LOCAL ? f.template : part.library}, {part.license.replace(' License', '')}</span>
-                    {/* The box keeps its place without a grade, so the column stays straight */}
-                    <span className={`grid size-6 place-items-center rounded border text-xs font-medium text-foreground ${part.tier ? '' : 'invisible'}`}>
+                    <span className="grade">
                       <span className="sr-only">{f.grade} </span>{part.tier}
                     </span>
                   </p>

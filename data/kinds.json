@@ -1,0 +1,19 @@
+[
+  { "id": "form", "zh": "表單與輸入", "en": "Forms and input", "zhWhat": "欄位、選擇、日期、驗證碼、上傳", "enWhat": "Fields, choices, dates, codes, uploads" },
+  { "id": "button", "zh": "按鈕", "en": "Buttons", "zhWhat": "送出、切換、按住確認", "enWhat": "Submit, toggle, hold to confirm" },
+  { "id": "nav", "zh": "導覽與版面", "en": "Navigation and layout", "zhWhat": "側欄、頁籤、指令面板", "enWhat": "Sidebars, tabs, command menus" },
+  { "id": "overlay", "zh": "浮層與對話框", "en": "Overlays and dialogs", "zhWhat": "選單、抽屜、提示、展開收合", "enWhat": "Menus, drawers, hints, disclosures" },
+  { "id": "list", "zh": "清單、表格、拖曳", "en": "Lists, tables, dragging", "zhWhat": "資料表、看板、排序", "enWhat": "Data tables, boards, reordering" },
+  { "id": "status", "zh": "通知與狀態", "en": "Notices and status", "zhWhat": "通知、徽章、空狀態", "enWhat": "Toasts, badges, empty states" },
+  { "id": "loading", "zh": "載入與進度", "en": "Loading and progress", "zhWhat": "骨架、進度條、步驟", "enWhat": "Skeletons, progress bars, steps" },
+  { "id": "data", "zh": "數字與圖表", "en": "Numbers and charts", "zhWhat": "指標、圖表、程式碼", "enWhat": "Figures, charts, code" },
+  { "id": "ai", "zh": "AI 介面", "en": "AI interfaces", "zhWhat": "對話、思考中、來源、語音", "enWhat": "Chat, thinking, sources, voice" },
+  { "id": "media", "zh": "圖片與輪播", "en": "Images and carousels", "zhWhat": "輪播、圖庫、放大、影片", "enWhat": "Carousels, galleries, zoom, video" },
+  { "id": "card", "zh": "卡片", "en": "Cards", "zhWhat": "卡片與邊框效果", "enWhat": "Cards and border effects" },
+  { "id": "section", "zh": "頁面區塊與裝置外框", "en": "Page sections and device frames", "zhWhat": "首屏、便當格、手機外框", "enWhat": "Heroes, bento grids, phone frames" },
+  { "id": "motion", "zh": "進場與捲動", "en": "Entrance and scroll", "zhWhat": "淡入、捲動出現、轉場", "enWhat": "Fades, scroll reveals, transitions" },
+  { "id": "text", "zh": "文字效果", "en": "Text effects", "zhWhat": "進場、換詞、光掃", "enWhat": "Entrances, rotating words, shimmer" },
+  { "id": "cursor", "zh": "游標與滑入", "en": "Cursor and hover", "zhWhat": "桌機才有，手機上看不到", "enWhat": "Desktop only; phones never see these" },
+  { "id": "background", "zh": "背景", "en": "Backgrounds", "zhWhat": "行銷頁用，一頁一個", "enWhat": "For marketing pages, one per page" },
+  { "id": "art", "zh": "插圖與裝飾", "en": "Illustration and decoration", "zhWhat": "地球、示意圖、圖示", "enWhat": "Globes, diagrams, icons" }
+]

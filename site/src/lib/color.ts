@@ -123,7 +123,7 @@ const STATUS = {
   light: { destructive: '#b91c1c', 'destructive-foreground': '#ffffff', success: '#15803d', warning: '#a16207' },
   dark: { destructive: '#fca5a5', 'destructive-foreground': '#450a0a', success: '#86efac', warning: '#fcd34d' },
 }
-/** references/color.md section 2: which step does which job, in light and dark. */
+/** references/palettes.md: which step does which job, in light and dark. */
 export function themeFrom(hex: string): { light: Tokens; dark: Tokens } {
   const { anchor, brand, grey } = buildScale(hex)
   const at = (row: string[], i: number) => row[Math.min(row.length - 1, Math.max(0, i))]

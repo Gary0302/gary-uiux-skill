@@ -1,4 +1,4 @@
-# 效果元件：六個來源怎麼選
+# 效果元件：來源怎麼選
 
 按鈕、開關、狀態這類小動作看 micro-animations.md，那裡有清單與分級。這份講來源、授權、安裝，以及背景與首屏這類大效果。
 
@@ -16,9 +16,8 @@
 
 | 等多久 | 放什麼 |
 |---|---|
-| 不到 2 秒 | 不加效果；按鈕自己的進行中狀態就夠 |
-| 2 秒以上 | 文字說明正在做什麼，可加小型指示（`thinking-orbs`） |
-| 3 秒以上 | 再加上正在工作的那個元素的狀態（`border-beam`），能給進度就給進度 |
+| 不到 3 秒 | 不加效果，照 [guide/loading.md](guide/loading.md) |
+| 3 秒以上 | 文字說明正在做什麼，可加正在工作的那個元素的狀態（`border-beam`）；AI 才用 `thinking-orbs` |
 | 很久 | 可取消，或讓使用者先離開，完成後通知 |
 
 ## 2. 來源比較
@@ -30,17 +29,18 @@
 | Libraries.dev 函式庫 | 9 | AI 介面：思考、語音、光束、生成圖片 | MIT | 可以 |
 | Animate UI | 78（含元件與配方） | 把 shadcn / Radix / Base UI 直接變成有動效的版本 | MIT + Commons Clause | 不行 |
 | React Bits | 242 | 背景、文字、微互動，種類最多 | MIT + Commons Clause | 不行 |
+| Magic UI | 80 | 行銷頁的文字、光束、跑馬燈、裝置外框，種類集中好找 | MIT | 可以 |
 | Aceternity UI | 115 免費 | 行銷頁大效果：3D 卡、光束、視差 | 自訂授權 | 不行，也不能做成主題販售 |
 
-- 用在自己的網站、App、客戶專案（含商用）：六個都可以。
-- 要做成元件庫、模板、主題來賣或再散布：只用 MIT 的三個。搜尋時加 `--license mit`。
+- 用在自己的網站、App、客戶專案（含商用）：七個都可以。
+- 要做成元件庫、模板、主題來賣或再散布：只用 MIT 的四個。搜尋時加 `--license mit`。
 - Libraries.dev 的「模型」（Magnetic UI、Voice position、Mood recognition）另有授權：非商用免費，商用上架要付費方案。
 - 因為授權，本 skill 只收這些來源的索引與安裝指令，不附 React Bits、Animate UI、Aceternity 的原始碼。
 
 ## 3. 取得方式
 
 ```bash
-# 先搜尋（637 筆，本機模板排最前）
+# 先搜尋（784 筆，本機模板排最前）
 python3 scripts/find_component.py "標題文字進場"
 
 # Motion Primitives
@@ -48,6 +48,8 @@ npx shadcn@latest add "https://motion-primitives.com/c/text-effect.json"
 # Cult UI（@cult-ui 已在 shadcn 登錄，免設定；可先 view 再裝）
 npx shadcn@latest view @cult-ui/prompt-composer
 npx shadcn@latest add @cult-ui/prompt-composer
+# Magic UI（@magicui 已在 shadcn 登錄）
+npx shadcn@latest add @magicui/border-beam
 # React Bits：<元件>-<TS|JS>-<TW|CSS>，大小寫要完全一樣
 npx shadcn@latest add https://reactbits.dev/r/SplitText-TS-TW
 # Aceternity：安裝名和網址常不同（頁面 3d-card-effect → @aceternity/3d-card），先開頁面抄指令

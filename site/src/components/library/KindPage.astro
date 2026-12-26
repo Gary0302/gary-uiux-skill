@@ -1,0 +1,97 @@
+---
+import { content, type Lang } from '../../lib/content'
+import { base, demoFor, describe, GRADES, inKind, kinds, LOCAL, slug, source } from '../../lib/library'
+import Shell from './Shell.astro'
+
+const { lang, id } = Astro.props as { lang: Lang; id: string }
+const t = content[lang]
+const p = t.partsPage
+const kind = kinds.find((k) => k.id === id)!
+const all = inKind(id)
+const what = lang === 'zh' ? kind.zhWhat : kind.enWhat
+---
+
+<Shell lang={lang} section="parts" path={`parts/${id}/`} title={kind[lang]} description={p.kindLede(kind[lang], all.length, what)}>
+  <h1 class="text-3xl font-semibold leading-tight">{kind[lang]}</h1>
+  <p class="mt-3 text-muted-foreground">{what}</p>
+
+  <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm" data-filters>
+    <label class="flex min-h-9 items-center gap-2 pointer-coarse:min-h-11"><input type="checkbox" name="mit" class="size-4 accent-primary" />{t.finder.mit}</label>
+    <p role="status" class="ml-auto text-muted-foreground" data-count data-one={p.count(1)} data-many={p.count(0)}>{p.count(all.length)}</p>
+  </div>
+
+  {GRADES.map((grade) => {
+    const rows = all.filter((x) => x.tier === grade)
+    const [, name, meaning] = p.grades.find(([g]) => g === grade)!
+    return rows.length > 0 && (
+      <section class="mt-8" data-grade aria-labelledby={`grade-${grade}`}>
+        <h2 id={`grade-${grade}`} class="flex items-center gap-2.5 text-base! font-semibold"><span class="grade">{grade}</span>{name}<span class="text-sm font-normal text-muted-foreground">{meaning}</span></h2>
+        <ul class="mt-2 border-t">
+          {rows.map((part) => {
+            const { name: title, text } = describe(part, lang)
+            const demo = demoFor(part)
+            const href = demo ? `${base(lang)}#${demo}` : part.url.startsWith('http') ? part.url : `https://github.com/Gary0302/gary-uiux-skill/blob/main/${part.url}`
+            return (
+              <li id={slug(part)} data-mit={part.license === 'MIT' ? '' : undefined} class="target grid min-h-16 grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 border-b py-2.5">
+                <div class="min-w-0">
+                  <a href={href} class="link font-mono text-[0.9375rem] font-medium">{title}</a>
+                  <p class="text-sm text-muted-foreground">{text}</p>
+                </div>
+                <p class="text-right text-sm text-muted-foreground max-sm:hidden">{part.library === LOCAL ? t.finder.template : part.library}, {part.license.replace(' License', '')}</p>
+                <button type="button" data-copy={source(part)} aria-label={t.finder.copy(title)} class="copy grid size-11 shrink-0 place-items-center rounded-control text-muted-foreground transition-colors hover:bg-accent hover:text-foreground sm:size-9">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g data-idle><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></g><path data-done d="M20 6 9 17l-5-5"/></svg>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      </section>
+    )
+  })}
+  <p role="status" class="sr-only" data-said data-done-text={t.copied} data-failed-text={t.copyFailed} />
+</Shell>
+
+<script>
+  // One listener for every copy button: a hundred rows do not need a hundred components
+  const said = document.querySelector<HTMLElement>('[data-said]')!
+  let timer = 0
+  document.getElementById('main')!.addEventListener('click', async (event) => {
+    const button = (event.target as Element).closest<HTMLButtonElement>('button[data-copy]')
+    if (!button) return
+    document.querySelectorAll('button[data-copy].done').forEach((b) => b.classList.remove('done'))
+    clearTimeout(timer)
+    said.textContent = ''
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy!)
+      button.classList.add('done')
+      said.textContent = said.dataset.doneText!
+      timer = window.setTimeout(() => button.classList.remove('done'), 2000)
+    } catch {
+      // Show what should have been copied, already selected
+      const row = button.closest('li')!
+      const text = row.querySelector<HTMLElement>('[data-by-hand]') ?? row.appendChild(document.createElement('code'))
+      text.dataset.byHand = ''
+      text.className = 'break-token col-span-full mt-2 text-sm'
+      text.textContent = button.dataset.copy!
+      getSelection()!.selectAllChildren(text)
+      said.textContent = said.dataset.failedText!
+    }
+  })
+  const mit = document.querySelector<HTMLInputElement>('[data-filters] [name=mit]')!
+  const count = document.querySelector<HTMLElement>('[data-count]')!
+  const filter = () => {
+    let shown = 0
+    document.querySelectorAll<HTMLElement>('[data-grade]').forEach((section) => {
+      let any = 0
+      section.querySelectorAll<HTMLElement>('li').forEach((row) => {
+        row.hidden = mit.checked && !('mit' in row.dataset)
+        if (!row.hidden) any++
+      })
+      section.hidden = any === 0
+      shown += any
+    })
+    count.textContent = shown === 1 ? count.dataset.one! : count.dataset.many!.replace('0', String(shown))
+  }
+  mit.addEventListener('change', filter)
+  if (mit.checked) filter()
+</script>

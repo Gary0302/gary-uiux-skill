@@ -5,16 +5,20 @@
   python3 find_component.py "拖放上傳"
   python3 find_component.py "text reveal on scroll" --limit 8
   python3 find_component.py "loading" --library react-bits --license mit
-  python3 find_component.py "按鈕" --tier S,A          # 只看分級過的微動畫
+  python3 find_component.py "按鈕" --tier S,A          # 只看某幾級
+  python3 find_component.py --list                     # 目錄：所有分類與每一級的數量
+  python3 find_component.py --kind form --tier S       # 列出一整個分類
   python3 find_component.py --micro                    # 列出全部微動畫
 """
 import argparse
 import csv
+import json
 import re
 import sys
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data" / "components.csv"
+KINDS = {k["id"]: k for k in json.loads(DATA.with_name("kinds.json").read_text(encoding="utf-8"))}
 
 # 中文說法 → 索引裡的英文用詞（索引描述多半是英文）
 SYNONYMS = {
@@ -84,11 +88,10 @@ def score(row: dict, terms: list[tuple[str, float]]) -> float:
 
 
 def show(row: dict) -> None:
-    tier = f"{row['tier']} 級 · " if row["tier"] else ""
-    print(f"\n{row['name']}  [{tier}{row['library']} · {row['group'] or row['category']} · {row['license']}]")
+    print(f"\n{row['name']}  [{row['tier']} 級 · {row['library']} · {KINDS[row['kind']]['zh']} · {row['license']}]")
     print(f"  {row['purpose_zh'] or row['description']}")
-    if row["tier"]:
-        print(f"  減少動態：{row['reduced_motion']}；查證：{row['verified']}" + (f"；{row['note']}" if row["note"] else ""))
+    facts = [f"減少動態：{row['reduced_motion']}" if row["reduced_motion"] else "", f"查證：{row['verified']}", row["note"]]
+    print("  " + "；".join(f for f in facts if f))
     print(f"  取得：{row['install']}")
     if row["dependencies"]:
         print(f"  依賴：{row['dependencies']}")
@@ -97,17 +100,35 @@ def show(row: dict) -> None:
 
 def list_micro(rows: list[dict]) -> None:
     group = None
-    for row in sorted((r for r in rows if r["tier"]), key=lambda r: (GROUPS.index(r["group"]), "SABC".index(r["tier"]))):
+    for row in sorted((r for r in rows if r["group"]), key=lambda r: (GROUPS.index(r["group"]), "SABC".index(r["tier"]))):
         if row["group"] != group:
             group = row["group"]
             print(f"\n== {group} ==")
         print(f"  {row['tier']}  {row['name']}（{row['library']}）{row['purpose_zh']}")
 
 
+def list_kinds(rows: list[dict]) -> None:
+    print("分類（--kind 用左邊的代號）              S    A    B    C")
+    for kind, label in KINDS.items():
+        inside = [r["tier"] for r in rows if r["kind"] == kind]
+        # 中文字佔兩格，補空白要照顯示寬度算
+        pad = " " * max(1, 24 - 2 * len(label["zh"]))
+        print(f"  {kind:<12}{label['zh']}{pad}" + "".join(f"{inside.count(t):>5}" for t in "SABC"))
+
+
+def list_kind(rows: list[dict], kind: str) -> None:
+    print(f"== {KINDS[kind]['zh']} ==")
+    # 同一級裡，附在 skill 裡的模板排最前
+    for row in sorted((r for r in rows if r["kind"] == kind), key=lambda r: ("SABC".index(r["tier"]), r["library"] != "本機模板")):
+        print(f"  {row['tier']}  {row['name']}（{row['library']}）{row['purpose_zh'] or row['description']}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="搜尋現成元件")
     parser.add_argument("query", nargs="?", default="")
-    parser.add_argument("--micro", action="store_true", help="列出全部分級過的微動畫，可搭 --tier、--library、--license")
+    parser.add_argument("--list", action="store_true", help="列出所有分類與數量")
+    parser.add_argument("--kind", choices=list(KINDS), help="只看某個分類；沒有關鍵字時整類列出")
+    parser.add_argument("--micro", action="store_true", help="列出全部微動畫，可搭 --tier、--library、--license")
     parser.add_argument("--tier", help="只看這些級別，例如 S 或 S,A")
     parser.add_argument("--limit", type=int, default=6)
     parser.add_argument("--library", help="只看某個來源，例如 react-bits、cult-ui")
@@ -128,8 +149,16 @@ def main() -> int:
     if args.micro:
         list_micro(rows)
         return 0
+    if args.list:
+        list_kinds(rows)
+        return 0
+    if args.kind and not args.query:
+        list_kind(rows, args.kind)
+        return 0
+    if args.kind:
+        rows = [r for r in rows if r["kind"] == args.kind]
     if not args.query:
-        parser.error("請給關鍵字，或用 --micro 列出全部微動畫")
+        parser.error("請給關鍵字；要看目錄用 --list，要看一整類用 --kind")
 
     terms = expand(args.query)
     ranked = sorted(((score(r, terms), i, r) for i, r in enumerate(rows)), key=lambda x: (-x[0], x[1]))

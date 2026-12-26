@@ -5,6 +5,9 @@ import { SITE } from '../lib/content'
 type Props = { lang: string; title: string; description?: string; path?: string; frame?: boolean }
 const { lang, title, description, path = '/', frame = false } = Astro.props
 const zh = lang !== 'en'
+const home = path === '/' || path === '/zh/'
+// The same page in each language
+const bare = path.replace(/^\/zh\//, '/')
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareSourceCode',
@@ -29,10 +32,10 @@ const jsonLd = {
       <Fragment>
         <meta name="description" content={description} />
         <link rel="canonical" href={`${SITE}${path}`} />
-        <link rel="alternate" hreflang="en" href={`${SITE}/`} />
-        <link rel="alternate" hreflang="zh-Hant" href={`${SITE}/zh/`} />
-        <link rel="alternate" hreflang="x-default" href={`${SITE}/`} />
-        <meta property="og:type" content="website" />
+        <link rel="alternate" hreflang="en" href={`${SITE}${bare}`} />
+        <link rel="alternate" hreflang="zh-Hant" href={`${SITE}/zh${bare}`} />
+        <link rel="alternate" hreflang="x-default" href={`${SITE}${bare}`} />
+        <meta property="og:type" content={home ? 'website' : 'article'} />
         <meta property="og:site_name" content="gary-uiux-skill" />
         <meta property="og:url" content={`${SITE}${path}`} />
         <meta property="og:title" content={title} />
@@ -42,7 +45,7 @@ const jsonLd = {
         <meta property="og:image:height" content="630" />
         <meta property="og:locale" content={zh ? 'zh_TW' : 'en_US'} />
         <meta name="twitter:card" content="summary_large_image" />
-        <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+        {home && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
       </Fragment>
     )}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

@@ -1,0 +1,7 @@
+[
+  { "id": "visual", "zh": "版面與視覺", "en": "Layout and visuals", "topics": ["layout", "spacing", "typography", "colour", "dark", "depth", "icons", "media", "motion"] },
+  { "id": "components", "zh": "元件", "en": "Components", "topics": ["buttons", "forms", "navigation", "dialogs", "lists", "charts", "search"] },
+  { "id": "states", "zh": "狀態與操作", "en": "States and input", "topics": ["loading", "transitions", "feedback", "empty", "touch", "access"] },
+  { "id": "flow", "zh": "流程與文字", "en": "Flow and words", "topics": ["flow", "onboarding", "writing", "ai"] },
+  { "id": "quality", "zh": "品質", "en": "Quality", "topics": ["slop", "performance", "tokens"] }
+]

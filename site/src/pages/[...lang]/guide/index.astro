@@ -1,0 +1,5 @@
+---
+import GuideIndex from '../../../components/library/GuideIndex.astro'
+export const getStaticPaths = () => [{ params: { lang: undefined }, props: { lang: 'en' } }, { params: { lang: 'zh' }, props: { lang: 'zh' } }]
+---
+<GuideIndex lang={Astro.props.lang} />

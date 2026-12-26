@@ -1,5 +1,6 @@
 """Small cases for color.py and scan_ui.py. Run: python3 site/scripts/tools_test.py"""
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -57,10 +58,43 @@ with tempfile.TemporaryDirectory() as d:
         ("blurred blob in Tailwind", "l.tsx", '<div className="absolute blur-3xl" />', "blob", True),
         ("small blur", "m.css", ".a { filter: blur(4px); }", "blob", False),
         ("endless decoration", "n.css", ".a { animation: drift 28s ease-in-out infinite alternate; }", "endless", True),
+        ("coloured side stripe", "q1.tsx", '<div className="rounded-lg border-l-4 border-primary">', "side-stripe", True),
+        ("a normal left border", "q2.css", ".a { border-left: 1px solid var(--border); }", "side-stripe", False),
+        ("marquee", "q3.tsx", '<div className="animate-marquee">', "marquee", True),
+        ("pulsing dot", "q4.tsx", '<i className="size-2 animate-pulse rounded-full" />', "pulse-dot", True),
+        ("round skeleton", "q5.tsx", 'const Skeleton = () => <i className="animate-pulse rounded-full" />', "pulse-dot", False),
+        ("grey text on a coloured fill", "q6.tsx", '<p className="bg-blue-600 px-2 text-gray-300">', "grey-on-colour", True),
+        ("grey text on grey", "q7.tsx", '<p className="bg-gray-100 text-gray-700">', "grey-on-colour", False),
+        ("image without a source", "q8.tsx", '<img src="" alt="" />', "img-src", True),
+        ("blocked while animating", "q9.tsx", "if (isAnimating) return", "animating", True),
+        ("mailto form", "q10.html", '<form action="mailto:a@b.co">', "mailto-form", True),
+        ("bouncing arrow", "q11.tsx", '<i className="animate-bounce" />', "bounce", True),
         ("a spinner may run forever", "o.css", ".a { animation: spin 1s linear infinite; }", "endless", False),
     ]:
         found = rules(d, file, text)
         check(name, (rule in found) == expected, found)
+
+# The numbers people read must be the numbers in the files
+root = Path(__file__).resolve().parents[2]
+facts = json.loads((root / "site/src/generated/facts.json").read_text())
+levels = {"must": 0, "default": 0}
+for page in (root / "references/guide").glob("*.md"):
+    text = page.read_text()
+    for level, head in (("must", "## 必守"), ("default", "## 預設")):
+        if head in text:
+            levels[level] += len(re.findall(r"^- \*\*", text.split(head)[1].split("\n## ")[0], re.M))
+for file, words in {
+    "README.md": ["{topics} topics", "{rules} rules", "{parts} parts in {kinds} kinds", "of {rulings})", "| **Must** | {must} |", "| **Default** | {default} |"],
+    "README.zh-TW.md": ["{topics} 個主題", "{rules} 條規範", "{parts} 個元件，分成 {kinds} 類", "（{rulings} 條裡的", "| **必守** | {must} |", "| **預設** | {default} |"],
+    "SKILL.md": ["{topics} 個主題"],
+    "references/checklist.md": ["{must} 條"],
+    "references/effects.md": ["{parts}"],
+    "references/micro-animations.md": ["{micro} 個"],
+}.items():
+    text = (root / file).read_text()
+    for word in words:
+        want = word.format(**facts, **levels)
+        check(f"{file} says {want}", want in text, "missing")
 
 print(f"{failed} failed" if failed else "all passed")
 sys.exit(1 if failed else 0)

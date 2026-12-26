@@ -1,0 +1,5 @@
+---
+import Companies from '../../../components/library/Companies.astro'
+export const getStaticPaths = () => [{ params: { lang: undefined }, props: { lang: 'en' } }, { params: { lang: 'zh' }, props: { lang: 'zh' } }]
+---
+<Companies lang={Astro.props.lang} />

@@ -1,0 +1,55 @@
+---
+import { content, REPO, type Lang } from '../lib/content'
+import Search from './Search'
+
+/** `other` is the same page in the other language */
+type Props = { lang: Lang; current?: 'guide' | 'parts'; other?: string }
+const { lang, current, other } = Astro.props
+const t = content[lang]
+const root = lang === 'zh' ? '/zh/' : '/'
+const nav = t.nav.map(([href, label]: string[]) => ({ href: root + href, label, on: current && href === `${current}/` }))
+const github = 'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12'
+const topLink = 'inline-flex min-h-11 items-center rounded-control px-3 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-[current=page]:font-medium aria-[current=page]:text-foreground'
+const icon = 'grid size-11 shrink-0 place-items-center rounded-control text-muted-foreground transition-colors hover:bg-accent hover:text-foreground'
+---
+
+<!-- Container queries, not screen ones: they also count larger text, so the links fold away before they run out of room -->
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-(--z-toast) focus:rounded-control focus:border focus:bg-card focus:p-3">{t.skip}</a>
+<header class="@container sticky top-0 z-(--z-sticky) border-b bg-background">
+  <div class="mx-auto flex min-h-16 w-full max-w-6xl items-center gap-1 px-4 sm:px-6">
+    <a href={root} class="mr-auto inline-flex min-h-11 items-center gap-2.5 font-mono text-sm font-medium">
+      <svg aria-hidden="true" viewBox="0 0 32 32" class="size-6 text-primary"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M8 9h7v7H8zM8 19h7v5H8zM18 9h6v4h-6z" fill="var(--primary-foreground)"/><path d="M18.75 16.75h4.5v6.5h-4.5z" fill="none" stroke="var(--primary-foreground)" stroke-width="1.5" stroke-dasharray="2 1.6"/></svg>
+      <span class="whitespace-nowrap max-[409px]:sr-only">gary-uiux-skill</span>
+    </a>
+    <nav aria-label={t.sections} class="hidden @5xl:flex">
+      {nav.map(({ href, label, on }) => <a href={href} aria-current={on ? 'page' : undefined} class={topLink}>{label}</a>)}
+    </nav>
+    <Search client:idle lang={lang} />
+    <a href={other ?? t.otherLang.href} lang={t.otherLang.lang} hreflang={t.otherLang.lang} data-lang-switch={other ? 'page' : 'home'} class={`${topLink} whitespace-nowrap max-sm:px-2`}>{t.otherLang.label}</a>
+    <button type="button" data-theme-switch aria-label={t.theme} class={icon}>
+      <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+    </button>
+    <button type="button" popovertarget="sections" aria-label={t.sections} class={`${icon} @5xl:hidden`}>
+      <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="sections" popover aria-label={t.sections} class="inset-x-4 top-[4.5rem] m-0 w-auto rounded-surface border bg-popover p-2 text-popover-foreground shadow-floating">
+      {nav.map(({ href, label, on }) => <a href={href} aria-current={on ? 'page' : undefined} class="flex min-h-11 items-center rounded-control px-3 hover:bg-accent aria-[current=page]:font-medium">{label}</a>)}
+      <a href={REPO} class="flex min-h-11 items-center rounded-control px-3 hover:bg-accent sm:hidden">{t.github}</a>
+    </nav>
+    <a href={REPO} aria-label={t.github} class={`${icon} max-sm:hidden`}>
+      <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="currentColor"><path d={github}/></svg>
+    </a>
+  </div>
+</header>
+
+<script>
+  const menu = document.getElementById('sections')!
+  menu.addEventListener('click', (event) => (event.target as Element).closest('a') && menu.hidePopover())
+  document.querySelector('[data-theme-switch]')?.addEventListener('click', () => {
+    const dark = document.documentElement.classList.toggle('dark')
+    try {
+      localStorage.setItem('theme', dark ? 'dark' : 'light')
+    } catch {}
+    dispatchEvent(new Event('lookchange'))
+  })
+</script>

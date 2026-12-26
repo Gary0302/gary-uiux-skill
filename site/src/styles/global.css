@@ -17,7 +17,8 @@
   /* On the targets, not on html: scroll-padding makes the page jump when focus enters the sticky header */
   main section[id] { scroll-margin-top: 4rem; }
   main :focus-visible { scroll-margin-block: 5rem 1rem; }
-  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  /* Only after a click inside the page: arriving from another page goes straight to the place */
+  @media (prefers-reduced-motion: no-preference) { html:focus-within { scroll-behavior: smooth; } }
   h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); line-height: 1.25; }
   h2:lang(en) { letter-spacing: -0.02em; }
 }
@@ -50,3 +51,22 @@
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 ::view-transition-group(*) { animation-duration: 320ms; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
 ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 200ms; }
+
+/* How strict a rule is: a filled mark, a ring, a dashed ring. The word is always next to it. */
+@layer components {
+  .level { display: inline-block; flex: none; width: 0.625rem; height: 0.625rem; border-radius: 999px; border: 2px solid var(--primary); }
+  .level-must { background: var(--primary); }
+  .level-depends { border-style: dotted; border-color: var(--muted-foreground); }
+  .grade { display: grid; place-items: center; flex: none; width: 1.5rem; height: 1.5rem; border: 1px solid var(--border); border-radius: 0.25rem; font-size: 0.75rem; font-weight: 500; line-height: 1; color: var(--foreground); }
+  /* A rule or part someone linked to */
+  .target { scroll-margin-top: 5rem; }
+  .target:target { background: var(--accent); box-shadow: -0.75rem 0 var(--accent), 0.75rem 0 var(--accent); }
+  .copy [data-done] { display: none; }
+  .copy.done [data-done] { display: inline; }
+  .copy.done [data-idle] { display: none; }
+  .copy.done { color: var(--primary); }
+}
+/* One level at a time in the guide's directory */
+[data-show='must'] [data-level]:not([data-level='must']),
+[data-show='default'] [data-level]:not([data-level='default']),
+[data-show='depends'] [data-level]:not([data-level='depends']) { display: none; }

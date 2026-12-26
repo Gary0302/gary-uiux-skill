@@ -6,6 +6,7 @@ import { defineConfig } from 'astro/config'
 export default defineConfig({
   site: 'https://uiux.garyyang.in',
   trailingSlash: 'always',
+  prefetch: true,
   integrations: [
     react(),
     sitemap({

@@ -102,7 +102,7 @@ export default function Templates({ lang }: { lang: Lang }) {
             />
           </div>
           {/* One height for every template, so choosing another does not move the page */}
-          <Tabs.Content value="preview" tabIndex={-1} className="h-[31rem] overflow-auto p-4 outline-none sm:p-6" /* ui-ok */>
+          <Tabs.Content value="preview" data-demo={shown} tabIndex={-1} className="h-[31rem] overflow-auto p-4 outline-none sm:p-6" /* ui-ok */>
             {/* No key here: a boundary that stays mounted keeps the old demo up while the next one loads */}
             <Boundary reset={`${shown}-${attempt}`} fallback={
               <p role="alert" className="grid justify-items-start gap-3 text-sm">

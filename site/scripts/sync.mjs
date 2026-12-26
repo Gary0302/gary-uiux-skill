@@ -1,12 +1,13 @@
 /**
  * Copies what the site shows out of the skill itself, so the two cannot drift apart:
- * templates (plus an English copy), tokens, the component index, highlighted source and the numbers in the copy.
+ * templates (plus an English copy), tokens, the design guide, the component index, highlighted source and the numbers in the copy.
  * Everything written here is git-ignored.
  */
 import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createHighlighter } from 'shiki'
+import { readGuide } from './guide.mjs'
 import en from './template-en.mjs'
 
 const site = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -95,16 +96,41 @@ const rows = parseCsv(await readFile(join(skill, 'data/components.csv'), 'utf8')
 await writeFile(join(pub, 'data/components.json'), JSON.stringify(rows))
 await writeFile(join(out, 'components.json'), JSON.stringify(rows))
 
+const guide = await readGuide(skill, site)
+await writeFile(join(out, 'guide.json'), JSON.stringify(guide))
+await cp(join(skill, 'data/kinds.json'), join(out, 'kinds.json'))
+// What the site-wide search needs about the guide, one file per language
+const plain = (text) => text.replaceAll('`', '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+for (const lang of ['zh', 'en'])
+  await writeFile(
+    join(out, `topics.${lang}.json`),
+    JSON.stringify(
+      Object.entries(guide.topics).map(([id, topic]) => ({
+        id,
+        title: topic[lang].title,
+        names: [topic.zh.title, topic.en.title],
+        rules: ['must', 'default', 'depends'].flatMap((level) =>
+          topic[lang][level].map((r, i) => [level, i + 1, plain(r.title ?? r.when), plain(r.text ?? r.then)]),
+        ),
+      })),
+    ),
+  )
+
 const skillText = await readFile(join(skill, 'SKILL.md'), 'utf8')
 const rulings = skillText.split('## 已經裁決的衝突')[1].split('\n## ')[0].split('\n').filter((l) => l.startsWith('| ')).length - 1
 const count = (test) => rows.filter(test).length
 const facts = {
   parts: rows.length,
   mit: count((r) => r.license === 'MIT'),
-  micro: count((r) => r.tier),
+  micro: count((r) => r.group),
   tiers: Object.fromEntries(['S', 'A', 'B', 'C'].map((t) => [t, count((r) => r.tier === t)])),
   templates: files.filter((f) => f.endsWith('.tsx')).length,
-  references: (await readdir(join(skill, 'references'))).filter((f) => f.endsWith('.md')).length,
+  kinds: JSON.parse(await readFile(join(skill, 'data/kinds.json'), 'utf8')).length,
+  topics: Object.keys(guide.topics).length,
+  rules: Object.values(guide.topics).reduce((sum, { zh }) => sum + zh.must.length + zh.default.length + zh.depends.length, 0),
+  verified: Object.fromEntries(['實跑', '讀碼', '依說明'].map((v) => [v, count((r) => r.verified === v)])),
+  companies: Object.values(guide.topics).filter(({ zh }) => zh.companies.length > 0).length,
+  libraries: new Set(rows.map((r) => r.library)).size - 1,
   rulings,
   lines,
   needs,

@@ -1,0 +1,10 @@
+---
+import Topic from '../../../components/library/Topic.astro'
+import { topicIds } from '../../../lib/library'
+export const getStaticPaths = () =>
+  topicIds.flatMap((topic) => [
+    { params: { lang: undefined, topic }, props: { lang: 'en' } },
+    { params: { lang: 'zh', topic }, props: { lang: 'zh' } },
+  ])
+---
+<Topic lang={Astro.props.lang} id={Astro.params.topic!} />

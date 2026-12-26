@@ -1,6 +1,6 @@
 ---
 name: gary-uiux-skill
-description: 做任何前端介面時使用：網頁、儀表板、後台、App 畫面、表單、表格、⌘K、驗證碼、輪播、拖曳、日期、上傳、通知、浮層、配色、色票、深色模式、微動畫、動效、UX 流程、中英排版。先用成熟開源元件與現成模板，不重造輪子；也用於挑選微動畫、規劃或檢查 UX、審查介面、去除 AI 罐頭感、把手刻元件換成套件。只要會產生或修改看得見的介面就用，即使使用者沒提到設計。不用於純後端、資料管線或簡報。Use for any visible interface work such as web pages, dashboards, apps, forms, tables, colour, dark mode, motion, UX review, replacing hand-built widgets with libraries. Not for back-end code, data pipelines or slides.
+description: 做任何前端介面時使用：網頁、儀表板、後台、App 畫面、表單、表格、圖表、⌘K、驗證碼、輪播、拖曳、日期、上傳、通知、浮層、載入與空狀態、配色、深色模式、動效、轉場、UX 流程、介面文案、中英排版。29 個主題的設計規範，附六大設計系統的做法；先用成熟開源元件與現成模板，不重造輪子。也用於規劃或檢查 UX、審查介面、去除 AI 罐頭感、挑選微動畫、把手刻元件換成套件。只要會產生或修改看得見的介面就用，即使使用者沒提到設計。不用於純後端、資料管線或簡報。Use for any visible interface work such as web pages, dashboards, apps, forms, tables, charts, colour, dark mode, loading states, motion, interface copy, UX review, design guidelines, replacing hand-built widgets with libraries. Not for back-end code, data pipelines or slides.
 ---
 
 # gary-uiux-skill：先找現成的
@@ -26,24 +26,128 @@ description: 做任何前端介面時使用：網頁、儀表板、後台、App 
 | 平常不用，發生時一定要知道（錯誤、扣款、不可復原） | 發生的當下才出現 |
 | 說不出誰、什麼時候需要 | 刪掉 |
 
-拿不準就先不放。一個畫面只有一個最顯眼的東西；紅點、動畫、提示只留給現在就要處理的事。顏色也一樣：大部分用中性色，鮮豔只給那一處（`references/color.md`）。
+拿不準就先不放。一個畫面只有一個最顯眼的東西；紅點、動畫、提示只留給現在就要處理的事。顏色也一樣：大部分用中性色，鮮豔只給那一處（[顏色](references/guide/colour.md)）。
 
-**二、讓人看一眼就懂，不必換算。** 時間寫「上週」「2 週前」，不寫一長串日期（規則在 `references/interaction.md` 第 7 節）。其他內容也一樣，直接給結論：寫「還剩 3 天」，不要讓人自己拿日期去減。
+**二、讓人看一眼就懂，不必換算。** 時間寫「上週」「2 週前」，不寫一長串日期（[文字與格式](references/guide/writing.md)）。其他內容也一樣，直接給結論：寫「還剩 3 天」，不要讓人自己拿日期去減。
 
-**三、從 A 畫面到 B 畫面必須順。** 不能延遲、卡住、空白，也不能停在一個等待畫面。A 和 B 各自再精緻，中間轉得差，整個設計就是有 bug。做法與驗證在 `references/motion.md` 第 6 節。
+**三、從 A 畫面到 B 畫面必須順。** 不能延遲、卡住、空白，也不能停在一個等待畫面。A 和 B 各自再精緻，中間轉得差，整個設計就是有 bug。做法與驗證在[換畫面](references/guide/transitions.md)。
+
+## 規範怎麼讀
+
+三層，只讀需要的那一層：
+
+1. **這份檔案**：原則、順序、目錄。
+2. **主題** `references/guide/<主題>.md`：一個主題一頁，格式都一樣，約一分鐘讀完。
+3. **細節**：主題頁最後的「現成的」會指到模板、元件和更深的檔案。
+
+每條規範都有等級：
+
+| 等級 | 意思 |
+|---|---|
+| **必守** | 沒做到就是 bug，修好才能交 |
+| **預設** | 照做。要改，說得出理由 |
+| **看情況** | 一張「情況 → 做法」的對照表，挑符合的那列 |
+
+每個現成元件也有等級，說的是「多常可以用」，不是做得好不好：
+
+| 級 | 用在哪 | 用量 |
+|---|---|---|
+| **S 放心用** | 任何介面，包括後台 | 不限 |
+| **A 重點用** | 重要的那一步 | 一個流程 1–2 個 |
+| **B 看場合** | 行銷頁、慶祝時刻 | 一頁一個 |
+| **C 慎用** | 作品集、活動頁 | 使用者點名才用 |
 
 ## 每次都照這個順序
 
 1. **看專案**。讀 `package.json`、`components.json`、樣式 token、一個相鄰的畫面。既有的框架、元件、命名、設計系統優先於本 skill 的任何建議。
 2. **判斷是哪種工作**：新做、審查、打磨、換輪子。流程與輸出格式在 `references/workflows.md`。只要求審查時不改檔。
-3. **寫下三行**：誰、要完成什麼、怎麼知道做完。接著列出這個畫面打算放的每個元素和每句話，逐一過「最高原則」的表，過不了的現在就拿掉。牽涉流程、入口、第一次使用、搜尋或 AI 時，讀 `references/ux.md`。
-4. **列出需要的互動元件，逐一找現成的**。
+3. **寫下三行**：誰、要完成什麼、怎麼知道做完。接著列出這個畫面打算放的每個元素和每句話，逐一過「最高原則」的表，過不了的現在就拿掉。
+4. **從下面的目錄挑出相關主題，先讀它們的「必守」**。一個畫面通常是 3–5 個主題；新做一頁至少讀版面、文字排版、顏色。
+5. **列出需要的互動元件，逐一找現成的**。
    ```bash
    python3 <skill>/scripts/find_component.py "拖放上傳"
    ```
-5. **先做能用的版本**：真實內容、所有狀態、沒有動畫。
-6. **再決定配色、風格與動效**。配色照 `references/color.md`：一個品牌色、其餘中性，用 `scripts/color.py` 展開色階並算對比。微動畫從 S 級開始挑，其餘查下方對應的參考檔。
-7. **檢查**：跑 `scripts/scan_ui.py`，照 `references/checklist.md` 實際操作一遍（換畫面要真的切過，截圖看不出來），P0 沒過不交，回報測了什麼、沒測什麼。
+6. **先做能用的版本**：真實內容、所有狀態、沒有動畫。再決定配色、風格與動效。
+7. **檢查**：跑 `scripts/scan_ui.py`，照 `references/checklist.md` 的十趟實際操作（換畫面要真的切過，截圖看不出來）。必守沒過不交，回報測了什麼、沒測什麼。
+
+## 目錄：規範
+
+都在 `references/guide/`。
+
+**版面與視覺**
+
+| 主題 | 在做這些事時讀 |
+|---|---|
+| [版面](references/guide/layout.md) | 版面結構、對齊、響應式、溢出、層疊 |
+| [間距](references/guide/spacing.md) | 間距的數字、分組、頁邊 |
+| [文字排版](references/guide/typography.md) | 字級、行高、欄寬、斷行、中英混排、字型載入 |
+| [顏色](references/guide/colour.md) | 配色、用量、對比、一個顏色一個意思 |
+| [深色模式](references/guide/dark.md) | 重新配色、分層、防閃白、標誌 |
+| [邊框、圓角、陰影](references/guide/depth.md) | 邊框、圓角、陰影、毛玻璃 |
+| [圖示](references/guide/icons.md) | 圖示、標誌 |
+| [圖片與影片](references/guide/media.md) | 照片、插圖、影片、頭像、圖上的字 |
+| [動效](references/guide/motion.md) | 動不動、動多久、減少動態 |
+
+**元件**
+
+| 主題 | 在做這些事時讀 |
+|---|---|
+| [按鈕](references/guide/buttons.md) | 主次、文字、狀態、停用、複製 |
+| [表單](references/guide/forms.md) | 標籤、驗證、錯誤、選哪種輸入元件、設定頁 |
+| [導覽](references/guide/navigation.md) | 頂部、側欄、底部列、頁籤、網址、返回 |
+| [對話框與浮層](references/guide/dialogs.md) | 對話框、抽屜、浮層、提示、刪除確認、詳情怎麼開 |
+| [表格與清單](references/guide/lists.md) | 表格、清單、篩選、批次、分頁、虛擬捲動 |
+| [數字與圖表](references/guide/charts.md) | 指標、圖表、儀表板、地圖 |
+| [搜尋與指令](references/guide/search.md) | 搜尋、⌘K、沒有結果 |
+
+**狀態與操作**
+
+| 主題 | 在做這些事時讀 |
+|---|---|
+| [載入與等待](references/guide/loading.md) | 等多久給什麼、骨架、進度、逾時、先更新畫面 |
+| [換畫面](references/guide/transitions.md) | 從 A 到 B、返回、共用元素 |
+| [回饋與通知](references/guide/feedback.md) | 通知、成功、失敗、狀態放哪裡 |
+| [空狀態與例外頁](references/guide/empty.md) | 空狀態、404、403、500、離線 |
+| [觸控與手勢](references/guide/touch.md) | 觸控目標、拖曳、滑動、安全區、鍵盤彈出 |
+| [鍵盤與無障礙](references/guide/access.md) | 鍵盤、焦點、縮放、螢幕閱讀器 |
+
+**流程與文字**
+
+| 主題 | 在做這些事時讀 |
+|---|---|
+| [流程](references/guide/flow.md) | 步驟、付款、登入、取消、首頁 |
+| [第一次使用](references/guide/onboarding.md) | 第一次使用、導覽、要權限 |
+| [文字與格式](references/guide/writing.md) | 介面文案、日期、金額、翻譯 |
+| [AI 功能](references/guide/ai.md) | 標示、來源、停止、預覽再執行 |
+
+**品質**
+
+| 主題 | 在做這些事時讀 |
+|---|---|
+| [去掉 AI 味](references/guide/slop.md) | 看起來像 AI 做的 |
+| [速度](references/guide/performance.md) | 載入、跳版、捲動順不順 |
+| [設計系統](references/guide/tokens.md) | 設計系統、變數命名 |
+
+要照某一家的做法，或想知道六家差在哪：
+
+```bash
+grep '^| Apple' <skill>/references/guide/*.md   # Google、Microsoft、IBM、Atlassian、Ant Design
+```
+
+## 目錄：現成的元件
+
+索引在 `data/components.csv`，每一筆都有種類、等級、用途、安裝方式和授權。
+
+```bash
+python3 <skill>/scripts/find_component.py --list                    # 種類 × 等級的總表
+python3 <skill>/scripts/find_component.py --kind form               # 列出一整類
+python3 <skill>/scripts/find_component.py "送出 按鈕" --tier S,A     # 依用途找
+python3 <skill>/scripts/find_component.py --micro --tier S          # 只看微動畫
+```
+
+種類：`form` 表單與輸入、`button` 按鈕、`nav` 導覽與版面、`overlay` 浮層與對話框、`list` 清單、表格、拖曳、`status` 通知與狀態、`loading` 載入與進度、`data` 數字與圖表、`ai` AI 介面、`media` 圖片與輪播、`card` 卡片、`section` 頁面區塊與裝置外框、`motion` 進場與捲動、`text` 文字效果、`cursor` 游標與滑入、`background` 背景、`art` 插圖與裝飾。
+
+工具介面只從 S 選，A 要說得出理由。同功能只裝一個，選哪個照 `references/micro-animations.md` 第 3 節。用到 Motion Primitives 時，先照第 4 節包 `MotionConfig`，否則系統開了「減少動態」它照樣會動。
 
 ## 找元件的順序
 
@@ -85,40 +189,19 @@ description: 做任何前端介面時使用：網頁、儀表板、後台、App 
 
 `assets/upstream/` 是各套件官方範例（MIT），需要特定變化時用：三種 ⌘K 主題、19 種驗證碼、縮圖與滾輪式輪播、倒數與按讚數、樹狀拖曳、虛擬捲動表格、進階篩選表格。清單與注意事項在 `assets/upstream/README.md`。
 
-## 微動畫分級
-
-176 個現成微動畫，依「多常可以用」分級：
-
-| 級 | 用在哪 | 用量 |
-|---|---|---|
-| **S 放心用** | 任何介面，包括後台 | 不限 |
-| **A 重點用** | 重要的那一步 | 一個流程 1–2 個 |
-| **B 看場合** | 行銷頁、慶祝時刻 | 一頁一個 |
-| **C 慎用** | 作品集、活動頁 | 使用者點名才用 |
-
-```bash
-python3 <skill>/scripts/find_component.py --micro --tier S          # 列出某一級
-python3 <skill>/scripts/find_component.py "送出 按鈕" --tier S,A     # 依用途找
-```
-
-工具介面只從 S 選，A 要說得出理由。同功能只裝一個，選哪個照 `references/micro-animations.md` 第 3 節。用到 Motion Primitives 時，先照第 4 節包 `MotionConfig`，否則系統開了「減少動態」它照樣會動。
-
-## 參考檔：需要時才讀
+## 細節檔
 
 | 正在做 | 讀 |
 |---|---|
 | 裝或改任何互動元件 | `references/components.md`（只讀該套件那段） |
-| 流程、資訊架構、首次使用、搜尋、付款、AI、例外頁 | `references/ux.md`（UX 總入口） |
-| 按鈕、開關、狀態、清單的小動作 | `references/micro-animations.md`（清單與分級） |
-| 換頁、開關面板、畫面之間的轉場 | `references/motion.md` 第 6 節 |
-| 背景、首屏、文字大效果 | `references/effects.md`，再看 `motion.md` |
-| 字級、行高、欄寬、中英混排、文案 | `references/typography.md` |
-| 間距、欄格、響應式、溢出、各平台 | `references/layout.md` |
-| 配色、色階、對比、狀態色、深色模式 | `references/color.md` |
-| 圖示、圖片、風格方向 | `references/visual.md` |
-| 表單、回饋、導覽、表格、圖表、鍵盤 | `references/interaction.md` |
-| 看起來像 AI 做的 | `references/anti-slop.md` |
-| 要簡報、審查報告、打磨步驟 | `references/workflows.md` |
+| 挑按鈕、開關、狀態、清單的小動作 | `references/micro-animations.md` |
+| 自己寫動效：骨架、掃描、打勾、展開、角色 | `references/motion-recipes.md`（CSS 與 Compose） |
+| 背景、首屏、文字大效果 | `references/effects.md` |
+| 色票、色階、對比的數字 | `references/palettes.md` |
+| 中文字體、斷行、日期格式的細節 | `references/type-details.md` |
+| 原生 App、電視、公共螢幕 | `references/platforms.md` |
+| 審查「像不像 AI 做的」 | `references/anti-slop.md` |
+| 簡報、審查報告、打磨、流程要用哪個元件 | `references/workflows.md` |
 | 準備交付 | `references/checklist.md` |
 | 查來源、授權、取捨理由 | `references/sources.md` |
 
@@ -134,38 +217,43 @@ python3 $S "trend over time" --domain chart                       # 單一問題
 python3 $S "form validation" --stack nextjs                       # 技術棧寫法
 ```
 
-查詢用英文、2–5 個詞、一個重點。查不到就換一次說法，仍沒有就直說沒有依據，不要編。它給的是候選：和使用者需求、專案既有設計、`anti-slop.md`、`components.md` 衝突時，以後者為準。它的 TanStack Table 範例還是 v8。
+查詢用英文、2–5 個詞、一個重點。查不到就換一次說法，仍沒有就直說沒有依據，不要編。它給的是候選：和使用者需求、專案既有設計、本 skill 的規範衝突時，以後者為準。它的 TanStack Table 範例還是 v8。
 
 ## 已經裁決的衝突
 
-來源之間互相矛盾的地方，一律照這裡：
+來源之間、大公司之間互相矛盾的地方，一律照這裡：
 
 | 題目 | 說法 | 採用 |
 |---|---|---|
-| 內文字級 | 14 / 15 / 16 | 工具 14、一般 15、長文 16；手機輸入框至少 16 |
+| 內文字級 | 14 / 15 / 16 / 17 | 工具 14、一般 15、長文 16；手機輸入框至少 16 |
 | 行高 | 1.5、1.6、1.75 | 介面 1.6，中文長文 1.75 |
 | 間距基準 | 4 或 8 | 8 為主，允許 2、4、6、12、20 |
-| 動效 | 完全不用位移，或到處用彈簧 | 依畫面：工具只換色與淡入；行銷頁才有進場（`motion.md`） |
-| hover 縮放 | 禁止，或 1.05 | 不用。按下可縮到 0.97 |
-| 圓角 | 最多 8 / 10 / 12 | 控制項 8，容器 10，不超過 12 |
-| 頁籤滑動底色 | 禁止，或推薦 | 工具介面用底線；消費型產品可用 |
-| 字體 | 只准一種，或鼓勵襯線配對 | 工具一種；品牌頁可有第二種，但要說得出理由 |
-| 襯線、置中首屏、便當格 | 禁止，或可以 | 看內容真假，照 `anti-slop.md` 的「不算」條件 |
+| 大段落間距 | 64–80，或 128 | 工具 32–48、內容頁 64–80、行銷頁 96–128 |
+| 滿版高度 | `dvh`，或 `svh` | App 外框 `dvh`，行銷首屏 `svh` |
+| 動效 | 完全不用位移，或到處用彈簧 | 依畫面：工具只換色與淡入；行銷頁才有進場 |
+| hover 縮放 | 禁止，或 1.05 | 不用，按下縮到 0.97。唯一例外是行銷頁上本身是連結的照片，在固定框內到 1.06 |
+| 圓角 | 最多 4 / 8 / 10 / 12 | 控制項 8，容器 10，不超過 12 |
+| 頁籤滑動底色 | 禁止，或推薦 | 頁籤用底線；2–5 個選項的分段控制可以滑 |
+| 字體 | 禁用 Inter、Geist，或推薦 | 工具可以用；品牌頁用品牌自己的 |
+| 襯線、置中首屏、便當格 | 禁止，或可以 | 看內容真假，照 `references/anti-slop.md` 的「不算」條件 |
 | 對比 | 4.5:1 或 7:1 | 4.5:1 為底線，長文盡量 7:1 |
-| 強調色用量 | 60-30-10，或幾乎全中性 | 60-30-10 是起點，10% 是上限，工具介面更少 |
-| 灰色與陰影 | 純灰、純黑，或帶色相 | 帶一點品牌或背景的色相（`color.md` 第 2、8 節） |
-| 觸控目標 | 24 / 44 / 48 | 網頁底線 24，觸控 44，Android 48 |
-| 虛擬捲動門檻 | 50 | 列裡有圖或互動 50，純文字 200 |
+| 強調色用量 | 60-30-10、幾乎全中性，或一色占滿 | 10% 是上限，工具更少；品牌頁可以 30–60% |
+| 深色模式切換 | 跟隨系統，或自己做開關 | 網站跟隨系統再給切換；原生 App 只跟隨系統 |
+| 觸控目標 | 24 / 40 / 44 / 48 | 網頁底線 24，觸控 44，Android 48 |
+| 主要按鈕放哪 | 左、右 | 單頁表單靠左，對話框靠右 |
 | 送出按鈕 | 未填完就停用，或保持可按 | 保持可按，按下再指出問題 |
-| 通知時間 | 3–5 秒 | 4 秒；錯誤不自動消失 |
-| 日期 | 完整日期，或相對時間 | 相對時間；日子本身是重點時才寫日期（`interaction.md` 第 7 節） |
+| 何時顯示載入 | 0.2、1 或 3 秒後 | 0.3 秒；1 秒以上才用骨架，再久就說明 |
+| 通知時間 | 3–10 秒，或不自動消失 | 4 秒起，字多就久一點；錯誤不自動消失 |
+| 日期 | 完整日期，或相對時間 | 相對時間；日子本身是重點時才寫日期 |
+| 沒有值 | `--`，或不顯示 | 表格寫 `--`，卡片整行不顯示 |
 | 刪除 | 先跳確認，或直接做並可復原 | 能復原就直接做加「復原」；不能復原才確認 |
+| 虛擬捲動門檻 | 50 | 列裡有圖或互動 50，純文字 200 |
 
 使用者的明確要求永遠優先於這張表。
 
 ## 底線
 
-這幾條不因風格或趕工而省略，因為省略的代價由使用者承擔：
+趕時間也不能省，因為代價由使用者承擔：
 
 - 不常需要的東西不佔畫面；換畫面不卡、不空白。
 - 只用鍵盤能完成主要流程，焦點看得到。

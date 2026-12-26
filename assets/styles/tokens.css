@@ -47,7 +47,9 @@
   --duration-feedback: 120ms;
   --duration-enter: 200ms;
   --duration-exit: 130ms;
-  --ease-out-ui: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out-ui: cubic-bezier(0.23, 1, 0.32, 1); /* 進場、回應 */
+  --ease-in-out-ui: cubic-bezier(0.65, 0, 0.35, 1); /* 在畫面上移動 */
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1); /* 貼邊的抽屜，約 400ms */
 
   /* z-index 階層，不要在元件裡寫 9999 */
   --z-sticky: 10;

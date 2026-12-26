@@ -1,0 +1,5 @@
+---
+import PartsIndex from '../../../components/library/PartsIndex.astro'
+export const getStaticPaths = () => [{ params: { lang: undefined }, props: { lang: 'en' } }, { params: { lang: 'zh' }, props: { lang: 'zh' } }]
+---
+<PartsIndex lang={Astro.props.lang} />
