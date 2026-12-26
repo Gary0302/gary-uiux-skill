@@ -45,6 +45,16 @@ export function CommandMenu({
   const [search, setSearch] = React.useState('')
   const [stack, setStack] = React.useState<string[]>([])
   const page = stack.at(-1) ?? 'root'
+  // 換頁時要自己指定選第一項：cmdk 只在搜尋字改變時重選，返回上一層會變成沒有選取、Enter 沒反應
+  const [selected, setSelected] = React.useState('')
+  const goTo = (next: string[]) => {
+    const first = pages[next.at(-1) ?? 'root']?.flatMap((group) => group.items).find((item) => !item.disabled)
+    setStack(next)
+    setSearch('')
+    setSelected(first ? itemValue(first) : '')
+  }
+  const goToRef = React.useRef(goTo)
+  goToRef.current = goTo
   const remote = useRemoteResults(open && page === 'root' ? search : '', onSearch)
 
   const openRef = React.useRef(open)
@@ -63,14 +73,15 @@ export function CommandMenu({
   // Radix Dialog 在 document 的 capture 階段就處理 Escape 並關閉整個面板，
   // 所以「子頁面按 Escape 回上一層」要在 window capture 先攔下來。
   const inSubPage = open && stack.length > 0
+  const stackRef = React.useRef(stack)
+  stackRef.current = stack
   React.useEffect(() => {
     if (!inSubPage) return
     const onEscape = (event: KeyboardEvent) => {
       if (event.key !== 'Escape' || event.isComposing) return
       event.preventDefault()
       event.stopPropagation()
-      setStack((s) => s.slice(0, -1))
-      setSearch('')
+      goToRef.current(stackRef.current.slice(0, -1))
     }
     window.addEventListener('keydown', onEscape, true)
     return () => window.removeEventListener('keydown', onEscape, true)
@@ -78,15 +89,11 @@ export function CommandMenu({
 
   const handleOpenChange = (next: boolean) => {
     setOpen(next)
-    if (!next) {
-      setSearch('')
-      setStack([])
-    }
+    if (!next) goTo([])
   }
   const run = (item: CommandAction) => {
     if (item.page) {
-      setStack((s) => [...s, item.page!])
-      setSearch('')
+      goTo([...stack, item.page])
       return
     }
     handleOpenChange(false)
@@ -98,6 +105,8 @@ export function CommandMenu({
       open={open}
       onOpenChange={handleOpenChange}
       label="指令面板"
+      value={selected}
+      onValueChange={setSelected}
       loop
       overlayClassName="fixed inset-0 z-(--z-dialog) bg-black/40"
       contentClassName="fixed inset-x-4 top-[12vh] z-(--z-dialog) mx-auto max-w-xl overflow-hidden rounded-surface border bg-popover text-popover-foreground shadow-floating"
@@ -106,7 +115,7 @@ export function CommandMenu({
         if (event.nativeEvent.isComposing) return
         if (event.key === 'Backspace' && !search && stack.length > 0) {
           event.preventDefault()
-          setStack((s) => s.slice(0, -1))
+          goTo(stack.slice(0, -1))
         }
       }}
     >
@@ -169,11 +178,13 @@ function Group({ heading, children }: { heading: string; children: React.ReactNo
   )
 }
 
+/** value 必須唯一；同名項目只靠 label 會一起被選取 */
+const itemValue = (item: CommandAction) => `${item.label} ${item.id}`
+
 function Row({ item, onSelect }: { item: CommandAction; onSelect: () => void }) {
   return (
     <Command.Item
-      // value 必須唯一；同名項目只靠 label 會一起被選取
-      value={`${item.label} ${item.id}`}
+      value={itemValue(item)}
       keywords={item.keywords}
       disabled={item.disabled}
       onSelect={onSelect}

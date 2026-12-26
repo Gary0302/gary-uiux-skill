@@ -1,0 +1,93 @@
+---
+import '../styles/global.css'
+import { SITE } from '../lib/content'
+
+type Props = { lang: string; title: string; description?: string; path?: string; frame?: boolean }
+const { lang, title, description, path = '/', frame = false } = Astro.props
+const zh = lang !== 'en'
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: 'gary-uiux-skill',
+  description,
+  url: `${SITE}${path}`,
+  codeRepository: 'https://github.com/Gary0302/gary-uiux-skill',
+  programmingLanguage: ['Markdown', 'Python', 'TypeScript'],
+  license: 'https://opensource.org/licenses/MIT',
+  isAccessibleForFree: true,
+  author: { '@type': 'Person', name: 'Gary Yang', url: 'https://garyyang.in/' },
+}
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {frame ? <meta name="robots" content="noindex" /> : (
+      <Fragment>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={`${SITE}${path}`} />
+        <link rel="alternate" hreflang="en" href={`${SITE}/`} />
+        <link rel="alternate" hreflang="zh-Hant" href={`${SITE}/zh/`} />
+        <link rel="alternate" hreflang="x-default" href={`${SITE}/`} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="gary-uiux-skill" />
+        <meta property="og:url" content={`${SITE}${path}`} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={`${SITE}/og${zh ? '-zh' : ''}.png`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:locale" content={zh ? 'zh_TW' : 'en_US'} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+      </Fragment>
+    )}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {/* Theme and brand colour are set before the first paint. A framed page copies its parent. */}
+    <script is:inline define:vars={{ frame }}>
+      const root = document.documentElement
+      const look = () => {
+        if (frame && parent !== window) {
+          root.classList.toggle('dark', parent.document.documentElement.classList.contains('dark'))
+          brand(parent.document.getElementById('brand')?.textContent ?? '')
+        }
+      }
+      const brand = (css) => {
+        let style = document.getElementById('brand')
+        if (!style) {
+          style = document.createElement('style')
+          style.id = 'brand'
+        }
+        style.textContent = css
+        // Last in the head, so it wins over the stylesheet
+        document.head.append(style)
+      }
+      if (frame && parent !== window) {
+        look()
+        parent.addEventListener('lookchange', look)
+        addEventListener('pagehide', () => parent.removeEventListener('lookchange', look))
+        addEventListener('DOMContentLoaded', look)
+      } else {
+        let theme = null
+        let css = null
+        try {
+          theme = localStorage.getItem('theme')
+          css = sessionStorage.getItem('brand-css')
+        } catch {}
+        root.classList.toggle('dark', theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches)
+        if (css) {
+          brand(css)
+          addEventListener('DOMContentLoaded', () => brand(css))
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

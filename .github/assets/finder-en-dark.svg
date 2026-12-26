@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-label="Three searches in the component index and what each one finds">
+<style>
+text{font:20px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;fill:#f1f5f9}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"PingFang TC","Noto Sans TC",monospace}
+.name{font-size:21px;font-weight:600}.query{font-size:25px}.small{font-size:17px}.label{font-weight:600}.tier{font-size:17px}.soft{fill:#a3b1c6}
+.edge{stroke:#334155;fill:none}.box{fill:none;stroke:#334155}
+.c0-0{animation:c0-0 12.600000000000001s step-end both}@keyframes c0-0{0%{fill-opacity:0}2.778%{fill-opacity:1}}.c0-1{animation:c0-1 12.600000000000001s step-end both}@keyframes c0-1{0%{fill-opacity:0}3.214%{fill-opacity:1}}.c0-2{animation:c0-2 12.600000000000001s step-end both}@keyframes c0-2{0%{fill-opacity:0}3.651%{fill-opacity:1}}.c0-3{animation:c0-3 12.600000000000001s step-end both}@keyframes c0-3{0%{fill-opacity:0}4.087%{fill-opacity:1}}.c0-4{animation:c0-4 12.600000000000001s step-end both}@keyframes c0-4{0%{fill-opacity:0}4.524%{fill-opacity:1}}.c0-5{animation:c0-5 12.600000000000001s step-end both}@keyframes c0-5{0%{fill-opacity:0}4.960%{fill-opacity:1}}.c0-6{animation:c0-6 12.600000000000001s step-end both}@keyframes c0-6{0%{fill-opacity:0}5.397%{fill-opacity:1}}.c0-7{animation:c0-7 12.600000000000001s step-end both}@keyframes c0-7{0%{fill-opacity:0}5.833%{fill-opacity:1}}.c0-8{animation:c0-8 12.600000000000001s step-end both}@keyframes c0-8{0%{fill-opacity:0}6.270%{fill-opacity:1}}.c0-9{animation:c0-9 12.600000000000001s step-end both}@keyframes c0-9{0%{fill-opacity:0}6.706%{fill-opacity:1}}.q0{animation:q0 12.600000000000001s step-end both}@keyframes q0{0%{opacity:1}33.333%{opacity:0}100%{opacity:0}}.r0{animation:r0 12.600000000000001s linear both}@keyframes r0{0%,7.143%{opacity:0}8.730%{opacity:1}32.302%{opacity:1}33.333%{opacity:0}100%{opacity:0}}.c1-0{animation:c1-0 12.600000000000001s step-end both}@keyframes c1-0{0%{fill-opacity:0}36.111%{fill-opacity:1}}.c1-1{animation:c1-1 12.600000000000001s step-end both}@keyframes c1-1{0%{fill-opacity:0}36.548%{fill-opacity:1}}.c1-2{animation:c1-2 12.600000000000001s step-end both}@keyframes c1-2{0%{fill-opacity:0}36.984%{fill-opacity:1}}.c1-3{animation:c1-3 12.600000000000001s step-end both}@keyframes c1-3{0%{fill-opacity:0}37.421%{fill-opacity:1}}.c1-4{animation:c1-4 12.600000000000001s step-end both}@keyframes c1-4{0%{fill-opacity:0}37.857%{fill-opacity:1}}.c1-5{animation:c1-5 12.600000000000001s step-end both}@keyframes c1-5{0%{fill-opacity:0}38.294%{fill-opacity:1}}.c1-6{animation:c1-6 12.600000000000001s step-end both}@keyframes c1-6{0%{fill-opacity:0}38.730%{fill-opacity:1}}.c1-7{animation:c1-7 12.600000000000001s step-end both}@keyframes c1-7{0%{fill-opacity:0}39.167%{fill-opacity:1}}.c1-8{animation:c1-8 12.600000000000001s step-end both}@keyframes c1-8{0%{fill-opacity:0}39.603%{fill-opacity:1}}.c1-9{animation:c1-9 12.600000000000001s step-end both}@keyframes c1-9{0%{fill-opacity:0}40.040%{fill-opacity:1}}.c1-10{animation:c1-10 12.600000000000001s step-end both}@keyframes c1-10{0%{fill-opacity:0}40.476%{fill-opacity:1}}.c1-11{animation:c1-11 12.600000000000001s step-end both}@keyframes c1-11{0%{fill-opacity:0}40.913%{fill-opacity:1}}.c1-12{animation:c1-12 12.600000000000001s step-end both}@keyframes c1-12{0%{fill-opacity:0}41.349%{fill-opacity:1}}.c1-13{animation:c1-13 12.600000000000001s step-end both}@keyframes c1-13{0%{fill-opacity:0}41.786%{fill-opacity:1}}.c1-14{animation:c1-14 12.600000000000001s step-end both}@keyframes c1-14{0%{fill-opacity:0}42.222%{fill-opacity:1}}.c1-15{animation:c1-15 12.600000000000001s step-end both}@keyframes c1-15{0%{fill-opacity:0}42.659%{fill-opacity:1}}.c1-16{animation:c1-16 12.600000000000001s step-end both}@keyframes c1-16{0%{fill-opacity:0}43.095%{fill-opacity:1}}.q1{animation:q1 12.600000000000001s step-end both}@keyframes q1{0%{opacity:0}33.333%{opacity:1}66.667%{opacity:0}100%{opacity:0}}.r1{animation:r1 12.600000000000001s linear both}@keyframes r1{0%,43.532%{opacity:0}45.119%{opacity:1}65.635%{opacity:1}66.667%{opacity:0}100%{opacity:0}}.c2-0{animation:c2-0 12.600000000000001s step-end both}@keyframes c2-0{0%{fill-opacity:0}69.444%{fill-opacity:1}}.c2-1{animation:c2-1 12.600000000000001s step-end both}@keyframes c2-1{0%{fill-opacity:0}69.881%{fill-opacity:1}}.c2-2{animation:c2-2 12.600000000000001s step-end both}@keyframes c2-2{0%{fill-opacity:0}70.317%{fill-opacity:1}}.c2-3{animation:c2-3 12.600000000000001s step-end both}@keyframes c2-3{0%{fill-opacity:0}70.754%{fill-opacity:1}}.c2-4{animation:c2-4 12.600000000000001s step-end both}@keyframes c2-4{0%{fill-opacity:0}71.190%{fill-opacity:1}}.c2-5{animation:c2-5 12.600000000000001s step-end both}@keyframes c2-5{0%{fill-opacity:0}71.627%{fill-opacity:1}}.c2-6{animation:c2-6 12.600000000000001s step-end both}@keyframes c2-6{0%{fill-opacity:0}72.063%{fill-opacity:1}}.c2-7{animation:c2-7 12.600000000000001s step-end both}@keyframes c2-7{0%{fill-opacity:0}72.500%{fill-opacity:1}}.c2-8{animation:c2-8 12.600000000000001s step-end both}@keyframes c2-8{0%{fill-opacity:0}72.937%{fill-opacity:1}}.c2-9{animation:c2-9 12.600000000000001s step-end both}@keyframes c2-9{0%{fill-opacity:0}73.373%{fill-opacity:1}}.c2-10{animation:c2-10 12.600000000000001s step-end both}@keyframes c2-10{0%{fill-opacity:0}73.810%{fill-opacity:1}}.c2-11{animation:c2-11 12.600000000000001s step-end both}@keyframes c2-11{0%{fill-opacity:0}74.246%{fill-opacity:1}}.c2-12{animation:c2-12 12.600000000000001s step-end both}@keyframes c2-12{0%{fill-opacity:0}74.683%{fill-opacity:1}}.c2-13{animation:c2-13 12.600000000000001s step-end both}@keyframes c2-13{0%{fill-opacity:0}75.119%{fill-opacity:1}}.c2-14{animation:c2-14 12.600000000000001s step-end both}@keyframes c2-14{0%{fill-opacity:0}75.556%{fill-opacity:1}}.c2-15{animation:c2-15 12.600000000000001s step-end both}@keyframes c2-15{0%{fill-opacity:0}75.992%{fill-opacity:1}}.c2-16{animation:c2-16 12.600000000000001s step-end both}@keyframes c2-16{0%{fill-opacity:0}76.429%{fill-opacity:1}}.c2-17{animation:c2-17 12.600000000000001s step-end both}@keyframes c2-17{0%{fill-opacity:0}76.865%{fill-opacity:1}}.c2-18{animation:c2-18 12.600000000000001s step-end both}@keyframes c2-18{0%{fill-opacity:0}77.302%{fill-opacity:1}}.c2-19{animation:c2-19 12.600000000000001s step-end both}@keyframes c2-19{0%{fill-opacity:0}77.738%{fill-opacity:1}}.q2{animation:q2 12.600000000000001s step-end both}@keyframes q2{0%{opacity:0}66.667%{opacity:1}100%{opacity:1}}.r2{animation:r2 12.600000000000001s linear both}@keyframes r2{0%,78.175%{opacity:0}79.762%{opacity:1}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.q,.r,tspan{animation:none!important}.q0,.r0,.q1,.r1{opacity:0}}
+</style>
+<rect x=".5" y=".5" width="1199" height="519" rx="14" fill="#1e293b" stroke="#334155"/>
+<text x="40" y="44" class="label">What do you need?</text>
+<rect x="40" y="64" width="1120" height="64" rx="10" fill="none" stroke="#7a8ba5"/>
+<g fill="none" stroke="#a3b1c6" stroke-width="2.4" stroke-linecap="round"><circle cx="66" cy="94" r="8.5"/><path d="m72.500 100.500 6 6"/></g>
+<path d="M0 150H1200" class="edge"/>
+<path d="M1 452H1199V505a14 14 0 0 1-14 14H15a14 14 0 0 1-14-14Z" fill="#1b2639"/><path d="M0 452H1200" class="edge"/>
+<g class="q q0"><text x="92" y="105" class="query"><tspan class="c0-0">u</tspan><tspan class="c0-1">n</tspan><tspan class="c0-2">d</tspan><tspan class="c0-3">o</tspan><tspan class="c0-4"> </tspan><tspan class="c0-5">t</tspan><tspan class="c0-6">o</tspan><tspan class="c0-7">a</tspan><tspan class="c0-8">s</tspan><tspan class="c0-9">t</tspan></text></g><g class="r r0"><g>
+    
+    <text x="40" y="189" class="mono name">toaster</text>
+    <text x="40" y="216" class="soft">Stacks, swipes away, turns from pending to done</text>
+    <text x="40" y="237" class="mono small soft">assets/templates/toaster.tsx</text>
+    <text x="1108" y="189" text-anchor="end" class="soft">template, MIT</text>
+    <rect x="1126" y="169" width="34" height="28" rx="6" class="box"/><text x="1143" y="189" text-anchor="middle" class="tier">S</text>
+  </g><g>
+    <path d="M0 248H1200" class="edge"/>
+    <text x="40" y="281" class="mono name">SwipeToast</text>
+    <text x="40" y="308" class="soft">Toast that swipes down to dismiss and burns a thin fuse for its remaining time.</text>
+    <text x="40" y="329" class="mono small soft">npx shadcn@latest add https://reactbits.dev/r/SwipeToast-TS-TW</text>
+    <text x="1108" y="281" text-anchor="end" class="soft">react-bits, MIT + Commons Clause</text>
+    <rect x="1126" y="261" width="34" height="28" rx="6" class="box"/><text x="1143" y="281" text-anchor="middle" class="tier">A</text>
+  </g><g>
+    <path d="M0 340H1200" class="edge"/>
+    <text x="40" y="373" class="mono name">halo-toast</text>
+    <text x="40" y="400" class="soft">Sonner-backed polished toasts with rim variants; mount PolishedToaster once in the…</text>
+    <text x="40" y="421" class="mono small soft">npx shadcn@latest add @cult-ui/halo-toast</text>
+    <text x="1108" y="373" text-anchor="end" class="soft">cult-ui, MIT</text>
+    <rect x="1126" y="353" width="34" height="28" rx="6" class="box"/><text x="1143" y="373" text-anchor="middle" class="tier">A</text>
+  </g><text x="40" y="492" class="small soft">Your agent runs</text><text x="172" y="492" class="mono small">find_component.py "undo toast"</text></g><g class="q q1"><text x="92" y="105" class="query"><tspan class="c1-0">v</tspan><tspan class="c1-1">e</tspan><tspan class="c1-2">r</tspan><tspan class="c1-3">i</tspan><tspan class="c1-4">f</tspan><tspan class="c1-5">i</tspan><tspan class="c1-6">c</tspan><tspan class="c1-7">a</tspan><tspan class="c1-8">t</tspan><tspan class="c1-9">i</tspan><tspan class="c1-10">o</tspan><tspan class="c1-11">n</tspan><tspan class="c1-12"> </tspan><tspan class="c1-13">c</tspan><tspan class="c1-14">o</tspan><tspan class="c1-15">d</tspan><tspan class="c1-16">e</tspan></text></g><g class="r r1"><g>
+    
+    <text x="40" y="189" class="mono name">otp-form</text>
+    <text x="40" y="216" class="soft">Shakes, clears and refocuses when the code is wrong</text>
+    <text x="40" y="237" class="mono small soft">assets/templates/otp-form.tsx</text>
+    <text x="1108" y="189" text-anchor="end" class="soft">template, MIT</text>
+    <rect x="1126" y="169" width="34" height="28" rx="6" class="box"/><text x="1143" y="189" text-anchor="middle" class="tier">S</text>
+  </g><g>
+    <path d="M0 248H1200" class="edge"/>
+    <text x="40" y="281" class="mono name">CodeSlots</text>
+    <text x="40" y="308" class="soft">One-time code input whose digits spring into their slots, with paste and SMS autofi…</text>
+    <text x="40" y="329" class="mono small soft">npx shadcn@latest add https://reactbits.dev/r/CodeSlots-TS-TW</text>
+    <text x="1108" y="281" text-anchor="end" class="soft">react-bits, MIT + Commons Clause</text>
+    <rect x="1126" y="261" width="34" height="28" rx="6" class="box"/><text x="1143" y="281" text-anchor="middle" class="tier">A</text>
+  </g><g>
+    <path d="M0 340H1200" class="edge"/>
+    <text x="40" y="373" class="mono name">code-block</text>
+    <text x="40" y="400" class="soft">A beautiful code block component with tabs, copy functionality, and smooth animatio…</text>
+    <text x="40" y="421" class="mono small soft">npx shadcn@latest add @cult-ui/code-block</text>
+    <text x="1160" y="373" text-anchor="end" class="soft">cult-ui, MIT</text>
+    
+  </g><text x="40" y="492" class="small soft">Your agent runs</text><text x="172" y="492" class="mono small">find_component.py "verification code"</text></g><g class="q q2"><text x="92" y="105" class="query"><tspan class="c2-0">d</tspan><tspan class="c2-1">r</tspan><tspan class="c2-2">a</tspan><tspan class="c2-3">g</tspan><tspan class="c2-4"> </tspan><tspan class="c2-5">a</tspan><tspan class="c2-6">n</tspan><tspan class="c2-7">d</tspan><tspan class="c2-8"> </tspan><tspan class="c2-9">d</tspan><tspan class="c2-10">r</tspan><tspan class="c2-11">o</tspan><tspan class="c2-12">p</tspan><tspan class="c2-13"> </tspan><tspan class="c2-14">u</tspan><tspan class="c2-15">p</tspan><tspan class="c2-16">l</tspan><tspan class="c2-17">o</tspan><tspan class="c2-18">a</tspan><tspan class="c2-19">d</tspan></text></g><g class="r r2"><g>
+    
+    <text x="40" y="189" class="mono name">file-upload</text>
+    <text x="40" y="216" class="soft">Highlights on drag, shows progress, retries</text>
+    <text x="40" y="237" class="mono small soft">assets/templates/file-upload.tsx</text>
+    <text x="1108" y="189" text-anchor="end" class="soft">template, MIT</text>
+    <rect x="1126" y="169" width="34" height="28" rx="6" class="box"/><text x="1143" y="189" text-anchor="middle" class="tier">S</text>
+  </g><g>
+    <path d="M0 248H1200" class="edge"/>
+    <text x="40" y="281" class="mono name">sortable-list</text>
+    <text x="40" y="308" class="soft">Rows make room while you drag</text>
+    <text x="40" y="329" class="mono small soft">assets/templates/sortable-list.tsx</text>
+    <text x="1108" y="281" text-anchor="end" class="soft">template, MIT</text>
+    <rect x="1126" y="261" width="34" height="28" rx="6" class="box"/><text x="1143" y="281" text-anchor="middle" class="tier">S</text>
+  </g><g>
+    <path d="M0 340H1200" class="edge"/>
+    <text x="40" y="373" class="mono name">kanban-board</text>
+    <text x="40" y="400" class="soft">Drag cards across columns</text>
+    <text x="40" y="421" class="mono small soft">assets/templates/kanban-board.tsx</text>
+    <text x="1108" y="373" text-anchor="end" class="soft">template, MIT</text>
+    <rect x="1126" y="353" width="34" height="28" rx="6" class="box"/><text x="1143" y="373" text-anchor="middle" class="tier">S</text>
+  </g><text x="40" y="492" class="small soft">Your agent runs</text><text x="172" y="492" class="mono small">find_component.py "drag and drop upload"</text></g>
+</svg>

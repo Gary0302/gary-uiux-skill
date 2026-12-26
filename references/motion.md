@@ -58,6 +58,6 @@ A 和 B 之間那一段最常被漏掉，而使用者每次都會經過。會卡
 - **動畫不佔時間**：和載入同時跑，中途可以按、可以返回。不用長動畫掩飾慢，慢就去修慢的原因。
 - **返回要立刻出現**，捲動位置、篩選、輸入都還在。
 
-轉場的種類、時間和程式碼看 `motion-craft` skill。
+時間與曲線照第 2 節。網頁優先用 View Transitions（同一頁 `document.startViewTransition`，跨頁 `@view-transition { navigation: auto }`），共用元素給同一個 `view-transition-name`；不支援的瀏覽器直接切換。
 
 **驗證**：每一組主要的 A → B → A 連續切五次，再用慢速網路加 CPU 降速切一次，錄下來看中間有沒有空白、停頓、跳版。只有 A 和 B 的截圖，不算驗過。

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "gary-uiux",
+  "description": "Gary's interface design skill for Claude Code",
+  "owner": { "name": "Gary Yang", "url": "https://garyyang.in" },
+  "plugins": [
+    {
+      "name": "gary-uiux-skill",
+      "source": "./",
+      "strict": false,
+      "skills": ["./"],
+      "description": "Finds ready-made interface parts before writing new ones, and takes colour, motion, layout and UX from written rules. Templates, colour tools and a code scanner included.",
+      "author": { "name": "Gary Yang", "url": "https://garyyang.in" },
+      "homepage": "https://uiux.garyyang.in",
+      "repository": "https://github.com/Gary0302/gary-uiux-skill",
+      "license": "MIT",
+      "category": "design",
+      "keywords": ["ui", "ux", "design", "react", "tailwind", "components", "accessibility", "colour", "traditional-chinese"]
+    }
+  ]
+}

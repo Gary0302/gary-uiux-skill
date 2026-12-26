@@ -1,0 +1,52 @@
+/* The site runs on the skill's own tokens and typography, unmodified. */
+@import '../generated/styles/tokens.css';
+@import '../generated/styles/typography.css';
+@import '@fontsource-variable/geist/wght.css';
+@import '@fontsource-variable/geist-mono/wght.css';
+@source '../generated/templates';
+
+:root {
+  --font-ui: 'Geist Variable', system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  --font-code: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, 'PingFang TC', 'Noto Sans TC', monospace;
+}
+@theme inline {
+  --font-mono: var(--font-code);
+}
+
+@layer base {
+  /* On the targets, not on html: scroll-padding makes the page jump when focus enters the sticky header */
+  main section[id] { scroll-margin-top: 4rem; }
+  main :focus-visible { scroll-margin-block: 5rem 1rem; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); line-height: 1.25; }
+  h2:lang(en) { letter-spacing: -0.02em; }
+}
+
+@layer components {
+  .hero-title { font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem); line-height: 1.08; }
+  .hero-title:lang(en) { letter-spacing: -0.035em; }
+  .hero-title:lang(zh-Hant) { font-size: clamp(2rem, 1.4rem + 2.2vw, 2.875rem); line-height: 1.25; }
+  .link { color: var(--primary); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  .link:hover { color: var(--primary-hover); }
+  .btn { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; gap: 0.5rem; border-radius: var(--radius-control); padding-inline: 1rem; font-weight: 500; transition: background-color var(--duration-feedback), border-color var(--duration-feedback); }
+  .btn svg { width: 1rem; height: 1rem; flex: none; }
+  .btn-primary { background: var(--primary); color: var(--primary-foreground); }
+  .btn-primary:active { background: var(--primary-pressed); }
+  .btn-quiet { border: 1px solid var(--input); background: var(--card); }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:active { background: var(--primary-pressed); }
+    .btn-quiet:hover { background: var(--accent); }
+  }
+}
+
+/* Highlighted source, prepared at build time by scripts/sync.mjs */
+.shiki { margin: 0; padding: 1rem 1.25rem; font-family: var(--font-code); font-size: 0.8125rem; line-height: 1.65; tab-size: 2; width: max-content; min-width: 100%; }
+.shiki code { font-size: inherit; }
+.shiki span { color: var(--shiki-light); }
+.dark .shiki span { color: var(--shiki-dark); }
+
+/* Review specimen: its parts travel between states, the rest of the page holds still. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-group(*) { animation-duration: 320ms; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+::view-transition-old(*), ::view-transition-new(*) { animation-duration: 200ms; }

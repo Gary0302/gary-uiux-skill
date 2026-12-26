@@ -1,0 +1,48 @@
+{
+  "name": "gary-uiux-skill-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "dev": "npm run sync && astro dev --port 4700",
+    "build": "npm run sync && astro build",
+    "preview": "astro preview --port 4700",
+    "test": "node scripts/parity.mjs"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.11",
+    "@astrojs/sitemap": "^3.7.8",
+    "@daypicker/react": "^10.0.3",
+    "@dnd-kit/abstract": "^0.5.4",
+    "@dnd-kit/dom": "^0.5.4",
+    "@dnd-kit/helpers": "^0.5.4",
+    "@dnd-kit/react": "^0.5.4",
+    "@floating-ui/react": "^0.27.20",
+    "@fontsource-variable/geist": "^6.0.0",
+    "@fontsource-variable/geist-mono": "^6.0.0",
+    "@number-flow/react": "^0.6.2",
+    "@radix-ui/react-tabs": "^1.2.7",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/react-table": "^9.3.8",
+    "astro": "^7.5.3",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "date-fns": "^4.4.0",
+    "embla-carousel-autoplay": "^8.6.0",
+    "embla-carousel-react": "^8.6.0",
+    "input-otp": "^1.5.0",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-dropzone": "^20.2.3",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "shiki": "^4.8.2",
+    "typescript": "^7.1.2"
+  }
+}

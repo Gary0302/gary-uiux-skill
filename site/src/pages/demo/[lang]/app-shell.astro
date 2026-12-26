@@ -1,0 +1,11 @@
+---
+import Shell from '../../../components/Shell'
+import Base from '../../../layouts/Base.astro'
+import type { Lang } from '../../../lib/content'
+
+export const getStaticPaths = () => [{ params: { lang: 'en' } }, { params: { lang: 'zh' } }]
+const lang = Astro.params.lang as Lang
+---
+<Base lang={lang === 'zh' ? 'zh-Hant' : 'en'} title="app-shell.tsx" frame>
+  <Shell client:load lang={lang} />
+</Base>
