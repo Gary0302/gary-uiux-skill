@@ -1,0 +1,60 @@
+/*
+ * 中英混排排版。在 tokens.css 之後 import。
+ * 基礎規則放在 @layer base，Tailwind utility 可以覆蓋。
+ */
+:root {
+  --font-ui:
+    Inter, system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  --font-code: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, 'Noto Sans TC', monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-ui);
+    font-size: 0.9375rem; /* 15px：一般產品 UI；密集工具改 14px */
+    line-height: 1.6;
+    text-autospace: normal; /* 中英之間自動留白；不支援的瀏覽器會忽略 */
+    overflow-wrap: break-word;
+  }
+  h1, h2, h3, h4 { text-wrap: balance; line-height: 1.3; font-weight: 600; }
+  p, li, dd, figcaption { text-wrap: pretty; }
+  code, kbd, samp { font-family: var(--font-code); font-size: 0.875em; }
+  time, td[data-numeric], th[data-numeric] { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  /* 全大寫小標與大標收字距只適用拉丁字；中文不要動字距 */
+  .label-caps:lang(en) { text-transform: uppercase; font-size: 0.6875rem; letter-spacing: 0.09em; }
+  .display { font-size: clamp(2rem, 1.2rem + 3vw, 3rem); line-height: 1.15; }
+  .display:lang(en) { letter-spacing: -0.03em; }
+
+  /* 長 ID、網址、使用者內容：放在 flex/grid 裡時 min-width: 0 才會真的換行 */
+  .break-token { overflow-wrap: anywhere; min-width: 0; }
+
+  /* 長文閱讀 */
+  .prose-cjk { max-width: 40em; font-size: 1rem; line-height: 1.75; }
+  .prose-cjk:lang(en) { max-width: 65ch; line-height: 1.6; }
+  .prose-cjk > * + * { margin-block-start: 0.75em; }
+  .prose-cjk > :is(h2, h3) { margin-block: 1.5em 0.4em; } /* 上寬下窄，標題靠近它管的內容 */
+  .prose-cjk > :first-child { margin-block-start: 0; }
+}
+
+@supports (width: 1ic) {
+  @layer components { .prose-cjk:not(:lang(en)) { max-width: 40ic; } }
+}
+
+/* 刻意不放進 layer：iOS 對小於 16px 的輸入框會自動放大整個畫面 */
+@media (pointer: coarse) {
+  input, select, textarea { font-size: 1rem; }
+}
+
+/*
+ * 載入網頁字型時避免跳行：替備用字型宣告一個對齊過寬度的替身，插在網頁字型後面。
+ * 數值請用 fontaine 或 capsize 依實際字型計算。
+ *
+ * @font-face {
+ *   font-family: 'Inter Fallback';
+ *   src: local('Arial');
+ *   size-adjust: <算出來的百分比>;
+ * }
+ */

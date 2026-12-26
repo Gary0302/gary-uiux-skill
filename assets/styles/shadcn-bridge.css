@@ -1,0 +1,59 @@
+/*
+ * 給已經有 shadcn 主題的專案：只補模板用到、shadcn 沒有的部分。
+ * 在專案的 globals.css 裡，放在 shadcn 變數之後 import。不要同時引入 tokens.css。
+ */
+:root {
+  --radius-control: calc(var(--radius, 0.625rem) - 2px);
+  --radius-surface: var(--radius, 0.625rem);
+  --success: #15803d;
+  --primary-hover: color-mix(in oklab, var(--primary) 88%, black);
+  --primary-pressed: color-mix(in oklab, var(--primary) 76%, black);
+  /* 專案的灰帶色相時，改成背景色相的深色，例如偏藍用 15 23 42 */
+  --shadow-tint: 0 0 0;
+  --z-sticky: 10;
+  --z-sidebar: 20;
+  --z-popover: 40;
+  --z-dialog: 100;
+  --z-toast: 1000;
+}
+.dark {
+  --success: #86efac;
+  --primary-hover: color-mix(in oklab, var(--primary) 88%, white);
+  --primary-pressed: color-mix(in oklab, var(--primary) 76%, white);
+}
+:root,
+.dark {
+  --elevation-1:
+    0 1px 2px 0 rgb(var(--shadow-tint) / 0.05), 0 1px 6px -1px rgb(var(--shadow-tint) / 0.03),
+    0 2px 4px 0 rgb(var(--shadow-tint) / 0.03);
+  --elevation-2:
+    0 6px 16px 0 rgb(var(--shadow-tint) / 0.08), 0 3px 6px -4px rgb(var(--shadow-tint) / 0.12),
+    0 9px 28px 8px rgb(var(--shadow-tint) / 0.05);
+}
+
+@theme inline {
+  --radius-control: var(--radius-control);
+  --radius-surface: var(--radius-surface);
+  --shadow-raised: var(--elevation-1);
+  --shadow-floating: var(--elevation-2);
+  --color-success: var(--success);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-pressed: var(--primary-pressed);
+  --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
+}
+@theme {
+  --animate-caret-blink: caret-blink 1.2s ease-out infinite;
+  @keyframes caret-blink {
+    0%, 70%, 100% { opacity: 1; }
+    20%, 50% { opacity: 0; }
+  }
+}
+@keyframes otp-shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(2px); }
+  30%, 50%, 70% { transform: translateX(-4px); }
+  40%, 60% { transform: translateX(4px); }
+}
+@layer components {
+  .break-token { overflow-wrap: anywhere; min-width: 0; }
+}

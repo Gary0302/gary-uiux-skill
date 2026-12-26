@@ -1,0 +1,170 @@
+/*
+ * 語意 token（Tailwind v4）。變數名與 shadcn/ui 相容。
+ * 專案已有 token 或 shadcn 主題時：不要貼這份，沿用專案的。
+ * 換品牌色：跑 scripts/color.py scale "#品牌色"，改 --primary、-hover、-pressed、-foreground 與 --ring（light 與 dark 各一次），
+ * 灰階換成同色相的那一排，再跑 scripts/color.py audit 這個檔。
+ */
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: light;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #0f766e;
+  /* 滑入、按下：離背景更遠一階、兩階 */
+  --primary-hover: #00615a;
+  --primary-pressed: #004c46;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f6;
+  --secondary-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #526077;
+  --accent: #e8eef3;
+  --accent-foreground: #0f172a;
+  --destructive: #b91c1c;
+  --destructive-foreground: #ffffff;
+  --success: #15803d;
+  --warning: #a16207;
+  --border: #dbe2ea;
+  /* 表單邊框是「可辨識控制項邊界」，要 3:1，所以比一般 border 深 */
+  --input: #7f8ca0;
+  --ring: #0f766e;
+
+  /* 圓角：控制項 < 容器；巢狀時內圓角 = 外圓角 − 內距（最小 0） */
+  --radius-control: 0.5rem;
+  --radius-surface: 0.625rem;
+
+  /* 陰影的顏色：背景色相的深色，不用純黑 */
+  --shadow-tint: 15 23 42;
+
+  /* 動效：回饋 / 進場 / 離場（離場較短） */
+  --duration-feedback: 120ms;
+  --duration-enter: 200ms;
+  --duration-exit: 130ms;
+  --ease-out-ui: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* z-index 階層，不要在元件裡寫 9999 */
+  --z-sticky: 10;
+  --z-sidebar: 20;
+  --z-popover: 40;
+  --z-dialog: 100;
+  --z-toast: 1000;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0f172a;
+  --foreground: #f1f5f9;
+  --card: #1e293b;
+  --card-foreground: #f1f5f9;
+  --popover: #1e293b;
+  --popover-foreground: #f1f5f9;
+  --primary: #5eead4;
+  --primary-hover: #99f6e4;
+  --primary-pressed: #ccfbf1;
+  --primary-foreground: #06302b;
+  --secondary: #273449;
+  --secondary-foreground: #f1f5f9;
+  --muted: #1b2639;
+  --muted-foreground: #a3b1c6;
+  --accent: #2b3a52;
+  --accent-foreground: #f1f5f9;
+  --destructive: #fca5a5;
+  --destructive-foreground: #450a0a;
+  --success: #86efac;
+  --warning: #fcd34d;
+  --border: #334155;
+  --input: #7a8ba5;
+  --ring: #5eead4;
+  --shadow-tint: 2 6 23;
+}
+
+/* 陰影只表達高度：0 = 無；1 = 貼著頁面；2 = 浮層。兩個選擇器都要，.dark 才會重算顏色 */
+:root,
+.dark {
+  --elevation-1:
+    0 1px 2px 0 rgb(var(--shadow-tint) / 0.05), 0 1px 6px -1px rgb(var(--shadow-tint) / 0.03),
+    0 2px 4px 0 rgb(var(--shadow-tint) / 0.03);
+  --elevation-2:
+    0 6px 16px 0 rgb(var(--shadow-tint) / 0.08), 0 3px 6px -4px rgb(var(--shadow-tint) / 0.12),
+    0 9px 28px 8px rgb(var(--shadow-tint) / 0.05);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-pressed: var(--primary-pressed);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-control: var(--radius-control);
+  --radius-surface: var(--radius-surface);
+  --shadow-raised: var(--elevation-1);
+  --shadow-floating: var(--elevation-2);
+  --ease-ui: var(--ease-out-ui);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+}
+
+/* input-otp 假游標與錯誤抖動（templates 與 upstream/input-otp 共用） */
+@theme {
+  --animate-caret-blink: caret-blink 1.2s ease-out infinite;
+  @keyframes caret-blink {
+    0%, 70%, 100% { opacity: 1; }
+    20%, 50% { opacity: 0; }
+  }
+}
+@keyframes otp-shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(2px); }
+  30%, 50%, 70% { transform: translateX(-4px); }
+  40%, 60% { transform: translateX(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

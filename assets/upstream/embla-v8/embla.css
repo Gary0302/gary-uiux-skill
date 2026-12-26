@@ -1,0 +1,53 @@
+/*
+ * Embla 官方 v8 範例的樣式，改寫成 px 與本 skill 的語意 token。
+ * 原始檔用 62.5% 根字級的 rem，直接貼會整組放大 1.6 倍。
+ * 來源：davidjerleke/embla-carousel v8.6.0 examplesCarouselStyles.ts（MIT）
+ */
+.embla { max-width: 48rem; margin: auto; --slide-height: 190px; --slide-spacing: 1rem; --slide-size: 100%; }
+.embla__viewport { overflow: hidden; }
+.embla__container { display: flex; touch-action: pan-y pinch-zoom; margin-left: calc(var(--slide-spacing) * -1); }
+.embla__slide { transform: translate3d(0, 0, 0); flex: 0 0 var(--slide-size); min-width: 0; padding-left: var(--slide-spacing); }
+.embla__slide__number {
+  display: flex; align-items: center; justify-content: center; height: var(--slide-height);
+  border: 1px solid var(--border); border-radius: var(--radius-surface); background: var(--card);
+  font-size: 2rem; font-weight: 600; user-select: none;
+}
+.embla__controls { display: grid; grid-template-columns: auto 1fr; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; }
+.embla__buttons { display: flex; align-items: center; gap: 8px; }
+.embla__button, .embla__play {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px;
+  border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--card); touch-action: manipulation;
+}
+.embla__button:disabled { opacity: 0.4; }
+.embla__button__svg { width: 14px; height: 14px; }
+.embla__play { justify-self: end; padding: 0 16px; }
+
+/* Autoplay：進度條。官方範例用三欄 controls */
+.embla__controls:has(.embla__progress) { grid-template-columns: auto 1fr auto; }
+.embla__progress { position: relative; justify-self: end; width: 130px; max-width: 90%; height: 6px; overflow: hidden; border-radius: 3px; background: var(--secondary); transition: opacity 0.3s ease-in-out; }
+.embla__progress--hidden { opacity: 0; }
+.embla__progress__bar { position: absolute; inset-block: 0; left: -100%; width: 100%; background: var(--primary); animation: autoplay-progress linear 1; }
+@keyframes autoplay-progress { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(100%, 0, 0); } }
+
+/* Thumbs */
+.embla-thumbs { --thumbs-slide-spacing: 8px; margin-top: 8px; }
+.embla-thumbs__viewport { overflow: hidden; }
+.embla-thumbs__container { display: flex; margin-left: calc(var(--thumbs-slide-spacing) * -1); }
+.embla-thumbs__slide { flex: 0 0 22%; min-width: 0; padding-left: var(--thumbs-slide-spacing); }
+@media (min-width: 576px) { .embla-thumbs__slide { flex-basis: 15%; } }
+.embla-thumbs__slide__number { width: 100%; height: 60px; border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--card); color: var(--muted-foreground); font-weight: 600; }
+.embla-thumbs__slide--selected .embla-thumbs__slide__number { border-color: var(--primary); color: var(--foreground); }
+
+/* IosPicker：外層請加 className="embla-ios"（取代官方的 .embla） */
+.embla-ios { position: relative; display: flex; width: 100%; max-width: 300px; height: 222px; margin-inline: auto; }
+.embla-ios::before, .embla-ios::after { content: ''; position: absolute; inset-inline: 0; z-index: 1; height: calc(50% - 16px); pointer-events: none; }
+.embla-ios::before { top: 0; border-bottom: 1px solid var(--border); background: linear-gradient(to top, color-mix(in srgb, var(--background) 65%, transparent), var(--background)); }
+.embla-ios::after { bottom: 0; border-top: 1px solid var(--border); background: linear-gradient(to bottom, color-mix(in srgb, var(--background) 65%, transparent), var(--background)); }
+.embla__ios-picker { display: flex; align-items: center; justify-content: center; min-width: 50%; height: 100%; font-size: 18px; line-height: 1; }
+.embla__ios-picker__scene { display: flex; align-items: center; min-width: 100%; height: 100%; overflow: hidden; touch-action: pan-x; }
+.embla__ios-picker__viewport { width: 100%; height: 32px; perspective: 1000px; user-select: none; }
+.embla__ios-picker__viewport--perspective-left { perspective-origin: calc(50% + 130px) 50%; transform: translateX(27px); }
+.embla__ios-picker__viewport--perspective-right { perspective-origin: calc(50% - 130px) 50%; transform: translateX(-27px); }
+.embla__ios-picker__container { width: 100%; height: 100%; transform-style: preserve-3d; will-change: transform; }
+.embla__ios-picker__slide { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 19px; backface-visibility: hidden; opacity: 0; }
+.embla__ios-picker__label { transform: translateX(-55px); font-weight: 700; pointer-events: none; }
